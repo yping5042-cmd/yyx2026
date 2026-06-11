@@ -1,0 +1,104 @@
+# ============================================================
+# .gitignore — 毕设项目 (SpringBoot 3.4.4 + Vue 3 + MySQL)
+# 基于 GitHub 官方 Java / Node / Maven 模板，行业标准
+# ============================================================
+
+# ======================
+# IDE & 编辑器
+# ======================
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.settings/
+.project
+.classpath
+*.swp
+*.swo
+*~
+.tmp/
+
+# ======================
+# Java / Maven 构建产物
+# ======================
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+*.jar
+*.war
+*.ear
+!.mvn/wrapper/maven-wrapper.properties
+
+# Maven 本地仓库快照 (防止误提交)
+local-maven-repo/
+
+# ======================
+# Node / Vue / Vite
+# ======================
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# ======================
+# 环境变量 & 本地配置
+# ======================
+.env
+.env.local
+.env.*.local
+*.local.properties
+
+# Claude Code 本地设置（CLAUDE.md 在根目录，会被提交）
+.claude/
+
+# ======================
+# 操作系统
+# ======================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+.directory
+.Trash-*
+
+# ======================
+# 日志 & 临时文件
+# ======================
+*.log
+*.tmp
+*.bak
+*.cache
+hs_err_pid*
+replay_pid*
+
+# ======================
+# 数据库 & 敏感信息
+# ======================
+*.sql.gz
+*.sql.bak
+# ❌ 不要把包含密码的 application.yml 排入 .gitignore
+# ✅ 应该把敏感配置移到环境变量或外部配置文件
+
+# ======================
+# 压缩包
+# ======================
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# ======================
+# SpringBoot 特殊
+# ======================
+# Spring Boot DevTools 本地标记文件
+.spring-boot-devtools.properties

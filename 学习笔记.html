@@ -1,0 +1,2207 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>毕设学习笔记 — 杨翊轩</title>
+<script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        typography: {
+          DEFAULT: {
+            css: {
+              maxWidth: 'none',
+              'code::before': { content: '""' },
+              'code::after': { content: '""' },
+            }
+          }
+        }
+      }
+    }
+  }
+</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-light.min.css" id="hljs-light-theme">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/androidstudio.min.css" id="hljs-dark-theme" disabled>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<style>
+  :root {
+    --transition-speed: 200ms;
+  }
+
+  /* 平滑深色模式过渡 */
+  html, html *, html *::before, html *::after {
+    transition: background-color var(--transition-speed) ease,
+                color var(--transition-speed) ease,
+                border-color var(--transition-speed) ease,
+                box-shadow var(--transition-speed) ease;
+  }
+
+  /* 侧边栏滚动条 */
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-track { background: transparent; }
+  .sidebar::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
+  .dark .sidebar::-webkit-scrollbar-thumb { background: #4b5563; }
+
+  /* 主体滚动条 */
+  .main-area::-webkit-scrollbar { width: 6px; }
+  .main-area::-webkit-scrollbar-track { background: transparent; }
+  .main-area::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
+  .dark .main-area::-webkit-scrollbar-thumb { background: #4b5563; }
+
+  /* 代码块容器 */
+  .code-block-wrapper {
+    position: relative;
+    margin: 1.25rem 0;
+    border-radius: 0.625rem;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+  }
+  .dark .code-block-wrapper { border-color: #374151; }
+
+  .code-block-wrapper pre {
+    margin: 0 !important;
+    padding: 2.5rem 1.25rem 1.25rem 1.25rem !important;
+    border-radius: 0 !important;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.7;
+  }
+
+  /* 语言标签 */
+  .lang-tag {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.75rem;
+    font-size: 0.675rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #9ca3af;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .dark .lang-tag { color: #6b7280; }
+
+  /* 复制按钮 */
+  .copy-btn {
+    position: absolute;
+    top: 0.375rem;
+    right: 0.375rem;
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.3rem 0.625rem;
+    font-size: 0.75rem;
+    color: #9ca3af;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    z-index: 3;
+    white-space: nowrap;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  .copy-btn:hover {
+    color: #6b7280;
+    background: rgba(0,0,0,0.04);
+    border-color: #e5e7eb;
+  }
+  .dark .copy-btn:hover {
+    color: #d1d5db;
+    background: rgba(255,255,255,0.06);
+    border-color: #4b5563;
+  }
+  .copy-btn.copied {
+    color: #059669;
+    border-color: #a7f3d0;
+    background: #ecfdf5;
+  }
+  .dark .copy-btn.copied {
+    color: #34d399;
+    border-color: #065f46;
+    background: rgba(5,150,105,0.15);
+  }
+
+  /* Callout 组件 */
+  .callout {
+    display: flex;
+    gap: 0.875rem;
+    padding: 1rem 1.25rem;
+    margin: 1.25rem 0;
+    border-radius: 0.625rem;
+    border-left: 4px solid;
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+  .callout .callout-icon {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.125rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+  }
+  .callout .callout-body { flex: 1; }
+  .callout .callout-body p { margin: 0; }
+
+  /* 提示/总结型（绿色） */
+  .callout-tip {
+    background: #ecfdf5;
+    border-color: #10b981;
+    color: #065f46;
+  }
+  .dark .callout-tip {
+    background: rgba(16,185,129,0.1);
+    border-color: #34d399;
+    color: #a7f3d0;
+  }
+
+  /* 信息型（蓝色） */
+  .callout-info {
+    background: #eff6ff;
+    border-color: #3b82f6;
+    color: #1e40af;
+  }
+  .dark .callout-info {
+    background: rgba(59,130,246,0.1);
+    border-color: #60a5fa;
+    color: #bfdbfe;
+  }
+
+  /* 表格增强 */
+  .prose table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.925rem;
+  }
+  .prose thead th {
+    background: #f9fafb;
+    font-weight: 600;
+    text-align: left;
+    padding: 0.7rem 1rem;
+    border-bottom: 2px solid #e5e7eb;
+    white-space: nowrap;
+  }
+  .dark .prose thead th {
+    background: #111827;
+    border-color: #374151;
+  }
+  .prose tbody td {
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid #f3f4f6;
+  }
+  .dark .prose tbody td {
+    border-color: #1f2937;
+  }
+  .prose tbody tr:nth-child(even) td {
+    background: #f9fafb;
+  }
+  .dark .prose tbody tr:nth-child(even) td {
+    background: rgba(255,255,255,0.02);
+  }
+  .prose tbody tr:hover td {
+    background: #f3f4f6;
+  }
+  .dark .prose tbody tr:hover td {
+    background: rgba(255,255,255,0.05);
+  }
+
+  /* 标签面板过渡 */
+  .tab-panel {
+    animation: fadeSlideIn 0.25s ease;
+  }
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* 返回顶部按钮 */
+  .back-to-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 40;
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: opacity 0.25s, transform 0.25s;
+  }
+  .back-to-top.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .dark .back-to-top {
+    background: #1f2937;
+    border-color: #374151;
+    color: #e5e7eb;
+  }
+  .back-to-top:hover {
+    background: #f3f4f6;
+    border-color: #d1d5db;
+  }
+  .dark .back-to-top:hover {
+    background: #374151;
+    border-color: #4b5563;
+  }
+
+  /* 移动端侧边栏 */
+  @media (max-width: 768px) {
+    .desktop-sidebar { display: none; }
+    .mobile-tabs { display: flex; }
+  }
+  @media (min-width: 769px) {
+    .desktop-sidebar { display: flex; }
+    .mobile-tabs { display: none; }
+  }
+
+  /* 响应式容器 */
+  .main-area {
+    scroll-behavior: smooth;
+  }
+
+  /* highlight.js 覆盖：去掉内置背景/padding，交给外层 wrapper 统一管理 */
+  .code-block-wrapper .hljs {
+    background: transparent !important;
+    padding: 0 !important;
+    overflow-x: visible;
+  }
+
+  /* 注释取消斜体（中文 italic 锯齿严重） */
+  .hljs-comment { font-style: normal; }
+
+  /* 深色模式下 code 文本基色跟随主题 */
+  .dark .code-block-wrapper pre code {
+    color: #e5e7eb;
+  }
+</style>
+</head>
+<body class="bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 antialiased">
+
+<!-- ==================== 顶部导航栏 ==================== -->
+<header class="sticky top-0 z-50 border-b border-gray-200/60 dark:border-gray-800 bg-white/80 dark:bg-gray-950/80 backdrop-blur-xl">
+  <div class="flex items-center justify-between h-14 px-4 md:px-6 max-w-screen-2xl mx-auto">
+    <!-- 左侧：标题 -->
+    <div class="flex items-center gap-3 min-w-0">
+      <span class="text-xl flex-shrink-0">📘</span>
+      <h1 class="text-base md:text-lg font-semibold tracking-tight truncate text-gray-800 dark:text-gray-100">
+        毕设学习笔记
+      </h1>
+    </div>
+
+    <!-- 右侧：深色模式切换 -->
+    <button id="darkToggle"
+            class="flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium
+                   text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800
+                   border border-transparent hover:border-gray-200 dark:hover:border-gray-700
+                   transition-all select-none"
+            title="切换深色模式"
+            aria-label="切换深色模式">
+      <i id="darkIcon" class="far fa-moon text-sm"></i>
+      <span id="darkLabel" class="hidden sm:inline">深色模式</span>
+    </button>
+  </div>
+</header>
+
+<!-- ==================== 移动端标签栏 ==================== -->
+<nav class="mobile-tabs sticky top-14 z-40 border-b border-gray-200/60 dark:border-gray-800
+            bg-white/80 dark:bg-gray-950/80 backdrop-blur-xl overflow-x-auto">
+  <div class="flex gap-0 px-3 py-2 min-w-max">
+    <button class="mobile-tab px-4 py-1.5 rounded-md text-sm font-medium whitespace-nowrap
+                   bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300"
+            data-target="tab-1">1. Proxy 响应式</button>
+    <button class="mobile-tab px-4 py-1.5 rounded-md text-sm font-medium whitespace-nowrap
+                   text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800"
+            data-target="tab-2">2. MyBatis Mapper</button>
+    <button class="mobile-tab px-4 py-1.5 rounded-md text-sm font-medium whitespace-nowrap
+                   text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800"
+            data-target="tab-3">3. static 方法</button>
+    <button class="mobile-tab px-4 py-1.5 rounded-md text-sm font-medium whitespace-nowrap
+                   text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800"
+            data-target="tab-4">4. 表格多选</button>
+    <button class="mobile-tab px-4 py-1.5 rounded-md text-sm font-medium whitespace-nowrap
+                   text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800"
+            data-target="tab-5">5. 端口配置</button>
+    <button class="mobile-tab px-4 py-1.5 rounded-md text-sm font-medium whitespace-nowrap
+                   text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800"
+            data-target="tab-6">6. URL 查询参数</button>
+    <button class="mobile-tab px-4 py-1.5 rounded-md text-sm font-medium whitespace-nowrap
+                   text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800"
+            data-target="tab-7">7. 批量导出数据流</button>
+    <button class="mobile-tab px-4 py-1.5 rounded-md text-sm font-medium whitespace-nowrap
+                   text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800"
+            data-target="tab-8">8. 核心注解</button>
+  </div>
+</nav>
+
+<!-- ==================== 主体布局 ==================== -->
+<div class="flex max-w-screen-2xl mx-auto" style="min-height: calc(100vh - 3.5rem);">
+
+  <!-- ========== 桌面端侧边栏 ========== -->
+  <aside class="desktop-sidebar flex-col w-64 flex-shrink-0 border-r border-gray-100 dark:border-gray-800
+                 sidebar overflow-y-auto sticky bg-white dark:bg-gray-950"
+           style="top:3.5rem;max-height:calc(100vh - 3.5rem);">
+    <div class="px-5 py-5">
+      <p class="text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-4">
+        学习章节
+      </p>
+      <nav class="flex flex-col gap-0.5" id="desktopNav">
+        <button class="nav-item w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium
+                       bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300
+                       transition-all hover:bg-indigo-50 dark:hover:bg-indigo-500/10"
+                data-target="tab-1">
+          <span class="flex items-center gap-3">
+            <span class="flex-shrink-0 w-6 h-6 rounded-md bg-indigo-100 dark:bg-indigo-500/20
+                         flex items-center justify-center text-xs font-bold text-indigo-600 dark:text-indigo-300">
+              1
+            </span>
+            Proxy 响应式原理
+          </span>
+        </button>
+        <button class="nav-item w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium
+                       text-gray-600 dark:text-gray-400
+                       transition-all hover:bg-gray-50 dark:hover:bg-gray-800/50"
+                data-target="tab-2">
+          <span class="flex items-center gap-3">
+            <span class="flex-shrink-0 w-6 h-6 rounded-md bg-gray-100 dark:bg-gray-800
+                         flex items-center justify-center text-xs font-bold text-gray-500 dark:text-gray-400">
+              2
+            </span>
+            MyBatis XML Mapper
+          </span>
+        </button>
+        <button class="nav-item w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium
+                       text-gray-600 dark:text-gray-400
+                       transition-all hover:bg-gray-50 dark:hover:bg-gray-800/50"
+                data-target="tab-3">
+          <span class="flex items-center gap-3">
+            <span class="flex-shrink-0 w-6 h-6 rounded-md bg-gray-100 dark:bg-gray-800
+                         flex items-center justify-center text-xs font-bold text-gray-500 dark:text-gray-400">
+              3
+            </span>
+            static 静态方法
+          </span>
+        </button>
+        <button class="nav-item w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium
+                       text-gray-600 dark:text-gray-400
+                       transition-all hover:bg-gray-50 dark:hover:bg-gray-800/50"
+                data-target="tab-4">
+          <span class="flex items-center gap-3">
+            <span class="flex-shrink-0 w-6 h-6 rounded-md bg-gray-100 dark:bg-gray-800
+                         flex items-center justify-center text-xs font-bold text-gray-500 dark:text-gray-400">
+              4
+            </span>
+            Element Plus 表格多选
+          </span>
+        </button>
+        <button class="nav-item w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium
+                       text-gray-600 dark:text-gray-400
+                       transition-all hover:bg-gray-50 dark:hover:bg-gray-800/50"
+                data-target="tab-5">
+          <span class="flex items-center gap-3">
+            <span class="flex-shrink-0 w-6 h-6 rounded-md bg-gray-100 dark:bg-gray-800
+                         flex items-center justify-center text-xs font-bold text-gray-500 dark:text-gray-400">
+              5
+            </span>
+            前后端端口配置
+          </span>
+        </button>
+        <button class="nav-item w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium
+                       text-gray-600 dark:text-gray-400
+                       transition-all hover:bg-gray-50 dark:hover:bg-gray-800/50"
+                data-target="tab-6">
+          <span class="flex items-center gap-3">
+            <span class="flex-shrink-0 w-6 h-6 rounded-md bg-gray-100 dark:bg-gray-800
+                         flex items-center justify-center text-xs font-bold text-gray-500 dark:text-gray-400">
+              6
+            </span>
+            URL 查询参数与导出
+          </span>
+        </button>
+        <button class="nav-item w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium
+                       text-gray-600 dark:text-gray-400
+                       transition-all hover:bg-gray-50 dark:hover:bg-gray-800/50"
+                data-target="tab-7">
+          <span class="flex items-center gap-3">
+            <span class="flex-shrink-0 w-6 h-6 rounded-md bg-gray-100 dark:bg-gray-800
+                         flex items-center justify-center text-xs font-bold text-gray-500 dark:text-gray-400">
+              7
+            </span>
+            批量导出数据流
+          </span>
+        </button>
+        <button class="nav-item w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium
+                       text-gray-600 dark:text-gray-400
+                       transition-all hover:bg-gray-50 dark:hover:bg-gray-800/50"
+                data-target="tab-8">
+          <span class="flex items-center gap-3">
+            <span class="flex-shrink-0 w-6 h-6 rounded-md bg-gray-100 dark:bg-gray-800
+                         flex items-center justify-center text-xs font-bold text-gray-500 dark:text-gray-400">
+              8
+            </span>
+            Spring Boot 核心注解
+          </span>
+        </button>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- ========== 主内容区 ========== -->
+  <main class="flex-1 main-area overflow-y-auto" style="max-height:calc(100vh - 3.5rem);">
+
+    <!-- ============ Tab 1: Proxy 响应式原理 ============ -->
+    <div id="tab-1" class="tab-panel prose dark:prose-invert max-w-none px-5 md:px-10 py-6 md:py-8">
+
+      <h2 class="text-2xl font-bold tracking-tight">1. Vue3 中 <code>v-model</code> 绑定空对象属性的原理（Proxy 响应式）</h2>
+
+      <h3>问题场景</h3>
+      <p>在 <code>Admin.vue</code> 中看到这样的代码：</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">javascript</span>
+        <pre><code>const data = reactive({
+  form: {},   // 空对象，里面没有任何属性
+})</code></pre>
+      </div>
+
+      <div class="code-block-wrapper"><span class="lang-tag">html</span>
+        <pre><code>&lt;el-input v-model="data.form.username" /&gt;</code></pre>
+      </div>
+
+      <p><code>form</code> 明明是一个空对象 <code>{}</code>，里面根本没有 <code>username</code> 这个属性，为什么 <code>v-model="data.form.username"</code> 不报错，还能正常工作？</p>
+
+      <h3>核心原因：Vue 3 用 Proxy 实现响应式</h3>
+
+      <h4>1. 先理解"响应式"是干什么的</h4>
+      <p>响应式的目的：<strong>数据变了，页面自动跟着变。</strong></p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">javascript</span>
+        <pre><code>// 普通 JS 变量 —— 没有响应式
+let a = 1;
+a = 2;  // 页面不会自动更新
+
+// Vue 的响应式变量 —— 有响应式
+const data = reactive({ count: 1 });
+data.count = 2;  // 页面上用到 count 的地方全部自动更新</code></pre>
+      </div>
+
+      <h4>2. Vue 2 的做法：<code>Object.defineProperty</code></h4>
+      <p>Vue 2 在初始化时，会<strong>遍历</strong> data 对象里的每一个属性，用 <code>Object.defineProperty</code> 给每个属性加"getter/setter"拦截器。</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">javascript</span>
+        <pre><code>data() {
+  return {
+    form: { username: '', name: '' }  // ← 必须提前声明所有属性！
+  }
+}</code></pre>
+      </div>
+
+      <p><strong>缺陷：</strong> 它只能拦截<strong>已经存在的属性</strong>。如果初始化时 <code>form</code> 里没有 <code>username</code>，Vue 2 就没有给它加拦截器，后续新增 <code>form.username = 'xxx'</code> 这个操作<strong>不会被检测到</strong>，页面不会更新。</p>
+      <p>Vue 2 的补救办法：<code>this.$set(form, 'username', 'xxx')</code> —— 必须用特殊方法添加新属性。</p>
+
+      <h4>3. Vue 3 的做法：<code>Proxy</code></h4>
+      <p>Vue 3 不再逐个属性拦截，而是用 <code>Proxy</code> <strong>代理整个对象</strong>。Proxy 能拦截 13 种操作，其中包括：</p>
+
+      <table>
+        <thead><tr><th>拦截操作</th><th>触发时机</th></tr></thead>
+        <tbody>
+          <tr><td><code>get(target, key)</code></td><td>读取任意属性时</td></tr>
+          <tr><td><code>set(target, key, value)</code></td><td>设置/新增属性时</td></tr>
+          <tr><td><code>deleteProperty(target, key)</code></td><td>删除属性时</td></tr>
+        </tbody>
+      </table>
+
+      <div class="code-block-wrapper"><span class="lang-tag">javascript</span>
+        <pre><code>// Proxy 的简化原理演示
+const form = {};
+const proxy = new Proxy(form, {
+  get(target, key) {
+    console.log(`读取了 ${key}`);
+    return target[key];          // 返回属性值，不存在就返回 undefined
+  },
+  set(target, key, value) {
+    console.log(`设置了 ${key} = ${value}`);
+    target[key] = value;         // 设置属性值
+    updateView();                // 通知页面更新 ← 新增属性也能触发！
+    return true;
+  }
+});
+
+proxy.username = 'admin';  // 控制台打印："设置了 username = admin" → 页面更新！</code></pre>
+      </div>
+
+      <p><strong>关键区别：</strong> <code>Proxy</code> 在<strong>对象层面</strong>拦截，不管你访问的属性存不存在，<code>get</code> 和 <code>set</code> 都会被触发。所以：</p>
+      <ul>
+        <li>新增属性 → 能被检测到 → 自动变成响应式</li>
+        <li>删除属性 → 能被检测到 → 页面自动更新</li>
+      </ul>
+
+      <h4>4. 回到最初的问题</h4>
+
+      <div class="code-block-wrapper"><span class="lang-tag">html</span>
+        <pre><code>&lt;el-input v-model="data.form.username" /&gt;</code></pre>
+      </div>
+
+      <p>分两个阶段：</p>
+
+      <table>
+        <thead><tr><th>阶段</th><th>发生了什么</th><th>结果</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>初次渲染（读）</strong></td>
+            <td>Vue 读 <code>data.form.username</code>，触发 Proxy 的 <code>get</code>，返回 <code>undefined</code></td>
+            <td>输入框显示空白，不报错</td>
+          </tr>
+          <tr>
+            <td><strong>用户输入（写）</strong></td>
+            <td>Vue 执行 <code>data.form.username = '用户输入的值'</code>，触发 Proxy 的 <code>set</code>，给空对象<strong>新增</strong>了这个属性</td>
+            <td>新增的属性自动变成响应式，后续修改也会更新页面</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>因为 Proxy 在对象层面拦截，所以<strong>不管属性存不存在，读写操作都能被追踪到</strong>。空对象完全没问题。</p>
+
+      <h3>一句话总结</h3>
+      <div class="callout callout-tip">
+        <span class="callout-icon"><i class="fas fa-lightbulb"></i></span>
+        <span class="callout-body"><p>Vue 3 用 <code>Proxy</code> 代理整个对象，能拦截属性的"新增"和"删除"。所以 <code>form: {}</code> 即使是空对象，用户输入时新增的属性也会自动变成响应式，不需要提前声明。这是 Vue 3 相比 Vue 2 的一个重要改进。</p></span>
+      </div>
+
+      <h3>相关代码位置</h3>
+      <ul>
+        <li><code>vue/src/views/Admin.vue</code> 第 85-93 行：<code>reactive</code> 定义</li>
+        <li><code>vue/src/views/Admin.vue</code> 第 132-135 行：<code>handleAdd</code> 重置空对象</li>
+      </ul>
+
+    </div>
+
+    <!-- ============ Tab 2: MyBatis XML Mapper ============ -->
+    <div id="tab-2" class="tab-panel prose dark:prose-invert max-w-none px-5 md:px-10 py-6 md:py-8 hidden">
+
+      <h2 class="text-2xl font-bold tracking-tight">2. MyBatis XML Mapper 基础语法</h2>
+
+      <h3>问题场景</h3>
+
+      <div class="code-block-wrapper"><span class="lang-tag">xml</span>
+        <pre><code>&lt;mapper namespace="com.example.mapper.AdminMapper"&gt;
+
+    &lt;insert id="insert"&gt;
+        insert into `admin` (username, password, name, phone, email)
+        values(#{username}, #{password}, #{name}, #{phone}, #{email})
+    &lt;/insert&gt;
+
+&lt;/mapper&gt;</code></pre>
+      </div>
+
+      <h3>逐行拆解</h3>
+
+      <h4>整体结构（固定写法）</h4>
+
+      <div class="code-block-wrapper"><span class="lang-tag">xml</span>
+        <pre><code>&lt;?xml version="1.0" encoding="UTF-8" ?&gt;     &lt;!-- XML 声明，固定不动 --&gt;
+&lt;!DOCTYPE mapper ...&gt;                         &lt;!-- DTD 约束，固定不动 --&gt;
+
+&lt;mapper namespace="xxx"&gt;                      &lt;!-- 绑定 Java 接口 --&gt;
+    &lt;!-- 里面写 SQL --&gt;
+&lt;/mapper&gt;</code></pre>
+      </div>
+
+      <h4><code>&lt;mapper namespace="com.example.mapper.AdminMapper"&gt;</code></h4>
+      <ul>
+        <li><code>namespace</code> = Java 接口的<strong>全路径</strong>（包名 + 类名）</li>
+        <li>作用：告诉 MyBatis "这个 XML 里的 SQL，是给 <code>AdminMapper</code> 这个接口用的"</li>
+        <li>MyBatis 启动时会自动把 XML 里的 SQL 和接口里的方法<strong>一一绑定</strong></li>
+      </ul>
+
+      <h4><code>&lt;insert id="insert"&gt;</code></h4>
+      <p>标签名 = SQL 类型，共四种：</p>
+
+      <table>
+        <thead><tr><th>标签</th><th>用途</th></tr></thead>
+        <tbody>
+          <tr><td><code>&lt;select&gt;</code></td><td>查询</td></tr>
+          <tr><td><code>&lt;insert&gt;</code></td><td>新增</td></tr>
+          <tr><td><code>&lt;update&gt;</code></td><td>修改</td></tr>
+          <tr><td><code>&lt;delete&gt;</code></td><td>删除</td></tr>
+        </tbody>
+      </table>
+
+      <p><code>id</code> = 接口里的<strong>方法名</strong></p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">java</span>
+        <pre><code>// AdminMapper.java 接口
+public interface AdminMapper {
+    int insert(Admin admin);  // ← 方法名 "insert" 对应 XML 里的 id="insert"
+}</code></pre>
+      </div>
+
+      <h4><code>#{username}</code> —— 参数占位符</h4>
+      <ul>
+        <li><code>#{}</code> 类似于 JDBC 里的 <code>?</code>，是一个<strong>安全的占位符</strong></li>
+        <li>MyBatis 会自动从你传入的 Java 对象中取对应的属性值填入</li>
+        <li><strong>会做预编译</strong>，防止 SQL 注入</li>
+      </ul>
+
+      <div class="code-block-wrapper"><span class="lang-tag">java</span>
+        <pre><code>// 调用时传入 Admin 对象
+Admin admin = new Admin();
+admin.setUsername("zhangsan");   // #{username} → 'zhangsan'
+admin.setPassword("123456");     // #{password} → '123456'
+admin.setName("张三");           // #{name} → '张三'</code></pre>
+      </div>
+
+      <p>MyBatis 内部做的事等价于：</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">java</span>
+        <pre><code>PreparedStatement ps = conn.prepareStatement(
+    "insert into admin (username, password, name, phone, email) values(?, ?, ?, ?, ?)"
+);
+ps.setString(1, admin.getUsername());
+ps.setString(2, admin.getPassword());
+ps.setString(3, admin.getName());
+ps.setString(4, admin.getPhone());
+ps.setString(5, admin.getEmail());</code></pre>
+      </div>
+
+      <h4>反引号 <code>`</code> 的作用</h4>
+
+      <div class="code-block-wrapper"><span class="lang-tag">sql</span>
+        <pre><code>insert into `admin` (...)   -- admin 是 MySQL 关键字？用反引号包起来就安全了</code></pre>
+      </div>
+
+      <p>反引号包裹表名/字段名，防止和 MySQL 的保留关键字冲突（比如 <code>order</code>、<code>group</code> 等）。</p>
+
+      <h3>完整对应关系一览</h3>
+
+      <div class="code-block-wrapper"><span class="lang-tag">text</span>
+        <pre><code class="language-plaintext">AdminMapper.java 接口          AdminMapper.xml           数据库
+────────────────────────────────────────────────────────────────
+int insert(Admin)       →     &lt;insert id="insert"&gt;      INSERT
+int updateById(Admin)   →     &lt;update id="updateById"&gt;  UPDATE
+List&lt;Admin&gt; selectAll() →     &lt;select id="selectAll"&gt;   SELECT</code></pre>
+      </div>
+
+      <h3>一句话总结</h3>
+      <div class="callout callout-tip">
+        <span class="callout-icon"><i class="fas fa-lightbulb"></i></span>
+        <span class="callout-body"><p><code>namespace</code> 找接口，<code>id</code> 找方法，<code>#{}</code> 取参数属性值。MyBatis 通过这三样把 Java 方法和 SQL 自动绑定。</p></span>
+      </div>
+
+      <h3>相关代码位置</h3>
+      <ul>
+        <li><code>SpringBoot/src/main/resources/mapper/AdminMapper.xml</code></li>
+        <li><code>SpringBoot/src/main/java/com/example/mapper/AdminMapper.java</code></li>
+      </ul>
+
+    </div>
+
+    <!-- ============ Tab 3: static 静态方法 ============ -->
+    <div id="tab-3" class="tab-panel prose dark:prose-invert max-w-none px-5 md:px-10 py-6 md:py-8 hidden">
+
+      <h2 class="text-2xl font-bold tracking-tight">3. 静态方法（static method）—— 为什么可以直接 <code>Result.success()</code> 调用</h2>
+
+      <h3>问题场景</h3>
+      <p>在 <code>AdminController.java</code> 中：</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">java</span>
+        <pre><code>@PostMapping("/add")
+public Result add(@RequestBody Admin admin) {
+    adminService.add(admin);
+    return Result.success();   // 没有 new Result()，怎么直接调用的？
+}</code></pre>
+      </div>
+
+      <h3>什么是 static</h3>
+      <p><code>static</code>（静态）表示这个成员<strong>属于类本身</strong>，而不属于某个具体的对象。</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">java</span>
+        <pre><code>public class Result {
+    // 静态方法 —— 属于"Result 类"
+    public static Result success() {
+        Result result = new Result();   // 内部自己 new
+        result.setCode("200");
+        result.setMsg("请求成功");
+        return result;
+    }
+
+    // 普通方法 —— 属于"某个 Result 实例"
+    public String getCode() {
+        return this.code;
+    }
+}</code></pre>
+      </div>
+
+      <h3>调用方式的区别</h3>
+
+      <div class="code-block-wrapper"><span class="lang-tag">java</span>
+        <pre><code>// 静态方法：用"类名.方法名()"调用，不需要 new
+Result r1 = Result.success();        // ✅ 正确
+
+// 普通方法：必须先 new 一个对象，再用"对象.方法名()"调用
+Result obj = new Result();
+String code = obj.getCode();         // ✅ 正确
+
+Result.getCode();                    // ❌ 报错！普通方法不能通过类名调用</code></pre>
+      </div>
+
+      <h3>为什么要这样设计？（静态工厂方法）</h3>
+      <p>对比两种写法：</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">java</span>
+        <pre><code>// 方式一：自己 new，自己设置属性（麻烦，容易漏设）
+Result r = new Result();
+r.setCode("200");
+r.setMsg("请求成功");
+return r;
+
+// 方式二：调静态方法（简洁，不会漏，语义清晰）
+return Result.success();</code></pre>
+      </div>
+
+      <p>这种把 <code>new</code> 封装在静态方法里的做法叫<strong>静态工厂方法模式</strong>，好处是：</p>
+      <ol>
+        <li><strong>调用方代码简洁</strong> —— 一行搞定</li>
+        <li><strong>不会漏设属性</strong> —— code 和 msg 在 <code>success()</code> 内部已经设好了</li>
+        <li><strong>语义清晰</strong> —— <code>Result.success()</code> 一看就知道是"成功"，<code>Result.error("xxx")</code> 一看就知道是"失败"</li>
+      </ol>
+
+      <h3>常见例子</h3>
+
+      <div class="code-block-wrapper"><span class="lang-tag">java</span>
+        <pre><code>// Java 标准库里到处都是静态方法
+Integer.parseInt("123");        // 字符串转整数
+Math.max(3, 5);                 // 取最大值
+Arrays.asList(1, 2, 3);        // 快速创建 List
+
+// 本项目中的用法
+Result.success();                // 成功（无返回数据）
+Result.success(adminList);       // 成功（带返回数据）
+Result.error("用户名已存在");     // 失败（自定义错误信息）</code></pre>
+      </div>
+
+      <h3>一句话总结</h3>
+      <div class="callout callout-tip">
+        <span class="callout-icon"><i class="fas fa-lightbulb"></i></span>
+        <span class="callout-body"><p><code>static</code> 方法属于类，用 <code>类名.方法名()</code> 直接调用，不需要先 <code>new</code> 对象。<code>Result.success()</code> 内部自己 <code>new Result()</code> 并设好属性返回给你，是一种让代码更简洁、更安全的设计模式。</p></span>
+      </div>
+
+      <h3>相关代码位置</h3>
+      <ul>
+        <li><code>SpringBoot/src/main/java/com/example/common/Result.java</code> 第 13-27 行</li>
+        <li><code>SpringBoot/src/main/java/com/example/controller/AdminController.java</code></li>
+      </ul>
+
+    </div>
+
+    <!-- ============ Tab 4: Element Plus 表格多选 ============ -->
+    <div id="tab-4" class="tab-panel prose dark:prose-invert max-w-none px-5 md:px-10 py-6 md:py-8 hidden">
+
+      <h2 class="text-2xl font-bold tracking-tight">4. Element Plus 表格多选 —— 勾选行并批量操作</h2>
+
+      <h3>问题场景</h3>
+      <p>在 <code>Admin.vue</code> 中，表格第一列有个复选框，勾选多行后点"批量删除"，就能一次删掉多条数据。整个流程是怎么串起来的？</p>
+
+      <h3>逐层拆解</h3>
+
+      <h4>第一步：渲染复选框列</h4>
+
+      <div class="code-block-wrapper"><span class="lang-tag">html</span>
+        <pre><code>&lt;el-table :data="data.tableData" @selection-change="handleSelectionChange"&gt;
+  &lt;el-table-column type="selection" width="55" /&gt;   &lt;!-- 这一行渲染复选框 --&gt;
+  &lt;el-table-column prop="username" label="账号" /&gt;
+  ...
+&lt;/el-table&gt;</code></pre>
+      </div>
+
+      <p><code>type="selection"</code> 是 Element Plus 内置的特殊列类型，它会在<strong>表头和每行最前面</strong>自动渲染一个复选框：</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">text</span>
+        <pre><code class="language-plaintext">┌───┬────────┬──────┬────────┐
+│ ☐ │  账号   │ 名称  │  电话   │   ← 表头复选框（全选/全不选）
+├───┼────────┼──────┼────────┤
+│ ☐ │ zhangs │ 张三  │ 138... │   ← 行复选框
+│ ☐ │ lisi   │ 李四  │ 139... │
+│ ☐ │ wangwu │ 王五  │ 137... │
+└───┴────────┴──────┴────────┘</code></pre>
+      </div>
+
+      <p>不需要你写任何 checkbox 的 HTML 或状态管理，Element Plus 全封装好了。</p>
+
+      <h4>第二步：勾选时自动触发事件</h4>
+      <p>用户每勾选或取消任意一行，<code>&lt;el-table&gt;</code> 内部就会：</p>
+      <ol>
+        <li>自动收集<strong>当前所有被勾选的行数据对象</strong>，组成一个数组</li>
+        <li>触发 <code>selection-change</code> 事件，把数组传出来</li>
+      </ol>
+
+      <div class="code-block-wrapper"><span class="lang-tag">javascript</span>
+        <pre><code>const handleSelectionChange = (rows) => {
+  data.rows = rows   // 把勾选的行存起来，供后续删除使用
+}</code></pre>
+      </div>
+
+      <p>例如勾了第 1 行和第 3 行，<code>rows</code> 的值为：</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">javascript</span>
+        <pre><code>[
+  { id: 1, username: "zhangsan", name: "张三", phone: "138...", email: "..." },
+  { id: 3, username: "wangwu",   name: "王五", phone: "137...", email: "..." }
+]</code></pre>
+      </div>
+
+      <p><strong>关键点：</strong> <code>rows</code> 里的每个元素不是简单的 id，而是<strong>整行的完整数据对象</strong>（包含 <code>id</code>, <code>username</code>, <code>name</code>, <code>phone</code>, <code>email</code> 等所有字段）。</p>
+
+      <h4>第三步：发请求删除</h4>
+
+      <div class="code-block-wrapper"><span class="lang-tag">javascript</span>
+        <pre><code>const deleteBatch = () => {
+  if (data.rows.length === 0) {
+    ElMessage.warning('请选择数据')
+    return
+  }
+  ElMessageBox.confirm('删除后无法恢复，您确认删除吗？', '删除确认', { type: 'warning' })
+    .then(() => {
+      request.delete('/admin/deleteBatch', { data: data.rows }).then(res => {
+        if (res.code === '200') {
+          ElMessage.success('批量删除成功')
+          load()   // 删完了，重新查一遍刷新表格
+        } else {
+          ElMessage.error(res.msg)
+        }
+      })
+    })
+    .catch(() => {})  // 用户点取消，什么都不做
+}</code></pre>
+      </div>
+
+      <p>注意 axios 的 <code>delete</code> 方法传 body 数据的写法：</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">javascript</span>
+        <pre><code>// ❌ 错误：axios.delete(url, data) —— axios 的 delete 第二个参数是 config，不是 data
+request.delete('/admin/deleteBatch', data.rows)
+
+// ✅ 正确：body 数据必须放在 config.data 里
+request.delete('/admin/deleteBatch', { data: data.rows })</code></pre>
+      </div>
+
+      <p>这是因为 <code>axios.delete(url, config)</code> 的签名中，第二个参数始终是配置对象。要传请求体，得用 <code>config.data</code>。</p>
+
+      <h3>原理说明</h3>
+
+      <h4>你写的代码 vs Element Plus 帮你做的事</h4>
+
+      <div class="code-block-wrapper"><span class="lang-tag">text</span>
+        <pre><code class="language-plaintext">你写的                          Element Plus 帮你做的
+───────                         ────────────────────
+&lt;el-table-column               • 渲染表头和每行的 &lt;input type="checkbox"&gt;
+ type="selection" /&gt;           • 管理每个复选框的勾选状态
+                               • 点击表头复选框 → 全选/全不选当前页
+                               • 点击某行复选框 → 切换该行选中状态
+                               • 自动收集所有勾选行的完整数据对象
+
+@selection-change=             • 任何勾选变化时，触发事件
+"handleSelectionChange"        • 把勾选行数据数组传给回调函数</code></pre>
+      </div>
+
+      <p>你只需要做两件事：</p>
+      <ol>
+        <li>用 <code>type="selection"</code> 声明这一列是选择列</li>
+        <li>用 <code>@selection-change</code> 接收勾选结果</li>
+      </ol>
+
+      <p>中间的复选框渲染、状态管理、全选逻辑全部由 Element Plus 内部处理。</p>
+
+      <h4>完整数据流</h4>
+
+      <div class="code-block-wrapper"><span class="lang-tag">text</span>
+        <pre><code class="language-plaintext">用户勾选第 1 行和第 3 行
+    ↓
+el-table 内部收集: [ {id:1, username:"zhangsan", ...}, {id:3, username:"wangwu", ...} ]
+    ↓
+触发 @selection-change 事件，数组传给 handleSelectionChange(rows)
+    ↓
+data.rows = rows   （存起来）
+    ↓
+用户点"批量删除"
+    ↓
+request.delete('/admin/deleteBatch', { data: data.rows })
+    ↓
+后端接收 List&lt;Admin&gt;，循环删除
+    ↓
+load() 刷新表格</code></pre>
+      </div>
+
+      <h3>一句话总结</h3>
+      <div class="callout callout-tip">
+        <span class="callout-icon"><i class="fas fa-lightbulb"></i></span>
+        <span class="callout-body"><p><code>type="selection"</code> 自动渲染复选框并管理勾选状态，<code>@selection-change</code> 在勾选变化时把勾选行的完整数据对象数组传给你，你只管存下来用就行。渲染、全选、状态同步这些脏活累活 Element Plus 全包了。</p></span>
+      </div>
+
+      <h3>相关代码位置</h3>
+      <ul>
+        <li><code>vue/src/views/Admin.vue</code> 第 21 行：<code>@selection-change</code> 事件绑定</li>
+        <li><code>vue/src/views/Admin.vue</code> 第 23 行：<code>type="selection"</code> 选择列</li>
+        <li><code>vue/src/views/Admin.vue</code> 第 193-195 行：<code>handleSelectionChange</code> 函数</li>
+        <li><code>vue/src/views/Admin.vue</code> 第 198-213 行：<code>deleteBatch</code> 函数</li>
+        <li><code>vue/src/views/Admin.vue</code> 第 100 行：<code>data.rows</code> 存储勾选数据</li>
+      </ul>
+
+    </div>
+
+
+    <!-- ============ Tab 5: 前后端端口配置 ============ -->
+    <div id="tab-5" class="tab-panel prose dark:prose-invert max-w-none px-5 md:px-10 py-6 md:py-8 hidden">
+
+      <h2 class="text-2xl font-bold tracking-tight">5. 前后端端口配置 —— 为什么后端配了 9999，前端也要配端口？</h2>
+
+      <h3>问题场景</h3>
+      <p>在项目开发中，后端 <code>application.yml</code> 里配了 <code>server.port: 9999</code>，前端 <code>vite.config.js</code> 里虽然没显式写端口，但启动时也会显示 <code>http://localhost:5173</code>。为什么前后端各有一个端口？端口到底是什么？</p>
+
+      <h3>逐层拆解</h3>
+
+      <h4>1. 先理解"端口"是什么</h4>
+      <p>把一台电脑想象成一栋<strong>公寓楼</strong>，IP 地址就是这栋楼的<strong>街道门牌号</strong>。</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">text</span>
+        <pre><code class="language-plaintext">你的电脑 = 一栋公寓楼
+IP地址   = 建国路 100 号（整栋楼的地址）
+端口     = 每个房间的门牌号（201、302、405...）</code></pre>
+      </div>
+
+      <p>问题来了：这栋楼只有一个地址 "建国路100号"，但楼里有几十个房间。快递员光知道地址还不够，必须知道<strong>送到哪个房间</strong>，否则整栋楼谁也收不到。</p>
+      <p>计算机网络也一样：你的电脑只有一个 IP 地址，但同时运行着很多网络程序（浏览器、QQ、微信、游戏……）。数据包到了你的电脑后，操作系统需要知道<strong>交给哪个程序</strong>。</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">text</span>
+        <pre><code class="language-plaintext">网络数据包到达电脑
+    ↓
+操作系统看端口号
+    ↓
+├── 端口 5173 → 交给 Vite 前端开发服务器
+├── 端口 9999 → 交给 Spring Boot 后端
+├── 端口 3306 → 交给 MySQL 数据库
+└── 端口 443  → 交给浏览器</code></pre>
+      </div>
+
+      <p>端口就是一个<strong>16 位的数字</strong>（0~65535），用来区分同一台电脑上不同程序的网络通信。</p>
+
+      <h4>2. 端口的范围约定</h4>
+
+      <table>
+        <thead><tr><th>端口范围</th><th>用途</th><th>例子</th></tr></thead>
+        <tbody>
+          <tr><td>0~1023</td><td>系统保留端口（需要管理员权限）</td><td>80(HTTP)、443(HTTPS)、3306(MySQL)</td></tr>
+          <tr><td>1024~49151</td><td>用户端口（程序可注册）</td><td>8080、9999、5173</td></tr>
+          <tr><td>49152~65535</td><td>临时端口（系统自动分配）</td><td>浏览器发请求时临时占用</td></tr>
+        </tbody>
+      </table>
+
+      <p>你项目的 9999 和 5173 都属于"用户端口"范围，可以自由使用。</p>
+
+      <h4>3. 后端为什么要配端口？</h4>
+      <p>Spring Boot 内嵌了一个 <strong>Tomcat 服务器</strong>（可以理解为一台"跑在程序里的迷你服务器"），它需要监听一个端口，等待前端发请求过来。</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">yaml</span>
+        <pre><code># application.yml
+server:
+  port: 9999   # Tomcat 监听 9999 端口</code></pre>
+      </div>
+
+      <p>启动后端时日志会打印：</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">text</span>
+        <pre><code class="language-plaintext">Tomcat started on port 9999</code></pre>
+      </div>
+
+      <p>这意味着后端的所有接口都挂在 <code>http://localhost:9999</code> 下面：</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">text</span>
+        <pre><code class="language-plaintext">http://localhost:9999/admin/selectAll   ← 查询所有管理员
+http://localhost:9999/admin/add         ← 新增管理员
+http://localhost:9999/admin/export      ← 导出管理员数据</code></pre>
+      </div>
+
+      <h4>4. 前端为什么要配端口？</h4>
+      <p>前端开发时用的是 <strong>Vite</strong>（一个构建工具），它自带一个<strong>开发服务器</strong>。这个服务器的职责不是提供 API，而是：</p>
+      <ol>
+        <li><strong>把 <code>.vue</code> 文件编译成浏览器能读的 HTML/JS/CSS</strong></li>
+        <li><strong>把编译结果通过 HTTP 发给浏览器</strong></li>
+        <li><strong>监听文件变化，自动刷新页面（热更新）</strong></li>
+      </ol>
+
+      <div class="code-block-wrapper"><span class="lang-tag">text</span>
+        <pre><code class="language-plaintext">npm run dev 启动 Vite
+    ↓
+Vite 开发服务器启动，默认监听 5173 端口
+    ↓
+浏览器打开 http://localhost:5173
+    ↓
+Vite 把 vue 文件编译后返回给浏览器
+    ↓
+页面中的 Axios 请求再发到 http://localhost:9999 拿数据</code></pre>
+      </div>
+
+      <p>如果想改端口，在 <code>vite.config.js</code> 中配置：</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">javascript</span>
+        <pre><code>export default defineConfig({
+  server: {
+    port: 3000,  // 改成 3000
+  },
+  // ...
+})</code></pre>
+      </div>
+
+      <h4>5. 浏览器的完整请求流程</h4>
+      <p>假设你在浏览器访问 <code>http://localhost:5173</code>，页面加载后点"查询"按钮：</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">text</span>
+        <pre><code class="language-plaintext">浏览器                          Vite(5173)                    SpringBoot(9999)
+  │                                │                              │
+  │  1. 输入地址访问页面            │                              │
+  │──────────────────────────────→│                              │
+  │                                │                              │
+  │  2. 返回编译好的 HTML/JS/CSS   │                              │
+  │←──────────────────────────────│                              │
+  │                                │                              │
+  │  3. 页面加载完成，用户点"查询"  │                              │
+  │                                │                              │
+  │  4. Axios 发 GET /admin/selectAll                             │
+  │─────────────────────────────────────────────────────────────→│
+  │                                │                              │
+  │  5. 返回 JSON 数据                                            │
+  │←─────────────────────────────────────────────────────────────│
+  │                                │                              │
+  │  6. 表格渲染数据               │</code></pre>
+      </div>
+
+      <p>关键点：<strong>浏览器只访问前端端口（5173）获取页面，页面里的 JS 代码再访问后端端口（9999）获取数据。</strong> 两个端口各司其职。</p>
+
+      <h4>6. 为什么不能合并成一个端口？</h4>
+      <p>理论上可以——把前端编译后的静态文件放到 Spring Boot 的 <code>resources/static</code> 目录下，就不需要前端开发服务器了，只用一个 9999 端口。</p>
+      <p>但开发阶段这么做<strong>很痛苦</strong>：</p>
+      <ul>
+        <li>每次改前端代码都要重新编译、重新打包</li>
+        <li>没有热更新，改一行代码要等几十秒才能看到效果</li>
+        <li>前后端日志混在一起，不好排查问题</li>
+      </ul>
+
+      <p><strong>开发时分开部署</strong>，上线时可以合并成一个端口——这是标准做法。</p>
+
+      <h3>一句话总结</h3>
+      <div class="callout callout-tip">
+        <span class="callout-icon"><i class="fas fa-lightbulb"></i></span>
+        <span class="callout-body"><p>端口是操作系统区分不同网络程序的编号。开发阶段前端 Vite（5173）负责编译和热更新，后端 Spring Boot（9999）负责提供 API，浏览器访问前端获取页面，页面再从后端拿数据，各走各的端口，互不干扰。</p></span>
+      </div>
+
+      <h3>相关代码位置</h3>
+      <ul>
+        <li><code>SpringBoot/src/main/resources/application.yml</code> 第 1-2 行：后端端口 <code>9999</code></li>
+        <li><code>vue/vite.config.js</code>：前端 Vite 配置（默认 5173，可加 <code>server.port</code> 修改）</li>
+      </ul>
+
+    </div>
+
+    <!-- ============ Tab 6: URL 查询参数与导出功能 ============ -->
+    <div id="tab-6" class="tab-panel prose dark:prose-invert max-w-none px-5 md:px-10 py-6 md:py-8 hidden">
+
+      <h2 class="text-2xl font-bold tracking-tight">6. URL 查询参数与导出功能 —— <code>?key=value</code>、模板字符串与三元判空</h2>
+
+      <h3>问题场景</h3>
+      <p>在 <code>Admin.vue</code> 中有一个"导出数据"的函数：</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">javascript</span>
+        <pre><code>const exportData = () => {
+  let url = `http://localhost:9999/admin/export?username=${data.username === null ? '' : data.username}&name=${data.name === null ? '' : data.name}`
+  window.open(url)
+}</code></pre>
+      </div>
+
+      <p>这段代码里包含了三个重要的知识点：<strong>模板字符串</strong>、<strong>查询参数</strong>、<strong>三元判空</strong>。下面逐一拆解。</p>
+
+      <h3>逐层拆解</h3>
+
+      <h4>1. 模板字符串 —— 反引号 <code>`</code> 和 <code>${}</code></h4>
+      <p>在 JS 中，拼接字符串有三种方式：</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">javascript</span>
+        <pre><code>// 方式一：单引号/双引号 + 加号拼接（麻烦，容易漏空格）
+let url1 = 'http://localhost:9999/admin/export?username=' + data.username + '&name=' + data.name
+
+// 方式二：模板字符串（反引号 + ${}，简洁直观）
+let url2 = `http://localhost:9999/admin/export?username=${data.username}&name=${data.name}`</code></pre>
+      </div>
+
+      <p><strong>模板字符串</strong>就是用反引号 <code>`</code> 包裹的字符串，里面的 <code>${}</code> 是<strong>占位符</strong>，JS 会把 <code>${}</code> 里面表达式的值算出来，自动填入字符串。</p>
+      <p>类比：就像填空题，<code>`我叫${name}，今年${age}岁`</code> → 把 <code>name</code> 和 <code>age</code> 的值填进空格里。</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">javascript</span>
+        <pre><code>let name = '小明'
+let age = 20
+console.log(`我叫${name}，今年${age}岁`)  // 输出：我叫小明，今年20岁</code></pre>
+      </div>
+
+      <h4>2. URL 查询参数 —— <code>?</code> 和 <code>&amp;</code> 是什么</h4>
+      <p>把一个完整的 URL 拆开看：</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">text</span>
+        <pre><code class="language-plaintext">http://localhost:9999/admin/export?username=张三&name=订单表
+───────────────────────────────── ─ ─────────────────────────
+           路径部分                ?      查询参数部分</code></pre>
+      </div>
+
+      <ul>
+        <li><strong><code>?</code></strong> — 分隔符，表示"查询参数从这里开始"，在整个 URL 里最多出现一次</li>
+        <li><strong><code>key=value</code></strong> — 一组键值对，<code>username=张三</code> 意思是"用户名叫张三"</li>
+        <li><strong><code>&amp;</code></strong> — 连接多个参数，相当于"还有……"</li>
+      </ul>
+
+      <p>类比去餐厅点餐：</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">text</span>
+        <pre><code class="language-plaintext">http://localhost:9999/admin/export    ← 找到餐厅地址
+?                                     ← 敲门："我有要求"
+username=张三                         ← 第一个要求：主菜=鸡腿
+&                                     ← "还有……"
+name=订单表                           ← 第二个要求：饮料=可乐</code></pre>
+      </div>
+
+      <p>多参数示意：</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">text</span>
+        <pre><code class="language-plaintext">一个参数：  /export?username=张三
+两个参数：  /export?username=张三&name=订单表
+三个参数：  /export?username=张三&name=订单表&age=25</code></pre>
+      </div>
+
+      <p>后端拿到这些参数后，就能按条件筛选数据，比如"只导出用户名为张三、姓名为订单表的记录"。</p>
+
+      <h4>3. 三元表达式判空 —— 为什么不能直接传 <code>null</code></h4>
+      <p>如果用户没填用户名，<code>data.username</code> 的值是 <code>null</code>。直接拼字符串会发生什么？</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">javascript</span>
+        <pre><code>// 假设 data.username = null, data.name = null
+let url = `http://localhost:9999/admin/export?username=${data.username}&name=${data.name}`
+// 结果：http://localhost:9999/admin/export?username=null&name=null</code></pre>
+      </div>
+
+      <p><strong>问题：</strong> <code>null</code> 被转成了四个字母的字符串 <code>"n-u-l-l"</code>。后端收到后，会以为你真的在搜用户名叫 <code>"null"</code> 的人，而不是"没填"。</p>
+
+      <p>类比快递单：</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">text</span>
+        <pre><code class="language-plaintext">收件人：______（空白）    ← 正确，快递员知道你没填
+收件人：没有填写           ← 他会以为真有人叫"没有填写"这个名字</code></pre>
+      </div>
+
+      <p><code>null</code> 变成字符串 <code>"null"</code> 就是这个道理——本意是"空"，结果变成了有意义的文字。</p>
+
+      <p><strong>三元表达式解决：</strong></p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">javascript</span>
+        <pre><code>data.username === null ? '' : data.username
+//                    ～～   ～～～～～～～～～
+//                     |         └─ 不是 null → 用原值
+//                     └─ 是 null → 返回空字符串 ''</code></pre>
+      </div>
+
+      <p>翻译成人话：<strong>"username 是 null 吗？是 → 给空字符串；不是 → 把 username 原值给我"</strong></p>
+
+      <p>拼出来的结果对比：</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">text</span>
+        <pre><code class="language-plaintext">没填用户名 → ?username=&name=订单表       ← 后端看到空字符串，知道你没填
+填了用户名 → ?username=张三&name=订单表   ← 后端正常处理</code></pre>
+      </div>
+
+      <h4>补充：为什么用 <code>===</code> 而不是 <code>==</code>？</h4>
+      <p>你可能注意到判空写的是 <code>data.username === null</code>（三个等号），而不是 <code>data.username == null</code>（两个等号）。这两个有什么区别？</p>
+      <p><strong>一句话说清：</strong></p>
+      <ul>
+        <li><code>==</code> — <strong>值相等就行</strong>，类型不同会自动转换后再比较（"差不多先生"）</li>
+        <li><code>===</code> — <strong>值和类型都必须一样</strong>，不转换，直接比（"较真先生"）</li>
+      </ul>
+      <p><strong>看例子就懂了：</strong></p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">javascript</span>
+        <pre><code>// ==  (宽松相等)：会自动转换类型
+0 == '0'          // true   ← 字符串 '0' 被转成数字 0
+0 == ''           // true   ← 空字符串被转成 0
+0 == false        // true   ← false 被转成 0
+null == undefined // true   ← 这两个被认为"都是空"
+
+// === (严格相等)：类型不一样就直接 false
+0 === '0'         // false  ← 数字 vs 字符串，类型不同，直接 false
+0 === ''          // false
+0 === false       // false
+null === undefined // false ← 类型不同</code></pre>
+      </div>
+
+      <p><strong>为什么 <code>==</code> 容易出 bug？</strong></p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">javascript</span>
+        <pre><code>// 假设表单没填，值是空字符串 ''
+let input = '';
+
+if (input == null) {
+  console.log('用户没填')   // ❌ 不会执行！因为 '' == null 是 false
+}</code></pre>
+      </div>
+
+      <p><code>==</code> 的转换规则很复杂（有一张著名的"相等比较表"），大部分开发者记不住，容易踩坑。所以业界共识是：<strong>默认用 <code>===</code>，除非你非常清楚为什么需要 <code>==</code>。</strong></p>
+
+      <p><strong>回到 <code>exportData</code> 的代码：</strong></p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">javascript</span>
+        <pre><code>data.username === null ? '' : data.username</code></pre>
+      </div>
+
+      <p>这里 <code>data.username</code> 的值只有两种可能：<code>null</code>（没填）或 <code>string</code>（填了）。用 <code>===</code> 精准判断"是不是 null"，不会有意外类型转换。</p>
+      <p>如果用了 <code>==</code>，虽然这个场景下结果一样（因为 <code>null == undefined</code> 是 <code>true</code>，但 <code>username</code> 不会是 <code>undefined</code>），但意图不够精确。</p>
+
+      <div class="callout callout-tip">
+        <span class="callout-icon"><i class="fas fa-lightbulb"></i></span>
+        <span class="callout-body"><p><code>==</code> 是"差不多先生"（自动转换再比），<code>===</code> 是"较真先生"（必须一模一样）。写代码默认用 <code>===</code>，少踩坑。</p></span>
+      </div>
+
+      <h4>4. <code>window.open(url)</code> —— 触发浏览器下载</h4>
+      <p><code>window</code> 是浏览器全局对象，代表当前浏览器窗口。<code>window.open(网址)</code> 会在新标签页/窗口中打开指定网址。</p>
+      <p>当浏览器访问这个 URL 后，后端返回一个文件流（Excel 文件），浏览器检测到是文件而不是网页，就会自动触发下载，而不是显示内容。</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">text</span>
+        <pre><code class="language-plaintext">window.open(url)
+    ↓
+浏览器打开新标签页，访问 /admin/export?username=...&name=...
+    ↓
+后端查询数据库，生成 Excel 文件，返回文件流
+    ↓
+浏览器检测到是文件 → 自动弹出下载</code></pre>
+      </div>
+
+      <h4>5. 完整流程串联</h4>
+
+      <div class="code-block-wrapper"><span class="lang-tag">text</span>
+        <pre><code class="language-plaintext">用户点"导出"按钮
+    ↓
+exportData() 执行
+    ↓
+拼 URL：模板字符串把查询条件填入 ? 后面，用 & 连接
+    ↓
+三元判空：null 转为 ''，防止拼出 "null" 字符串
+    ↓
+window.open(url) 打开新窗口访问后端
+    ↓
+后端返回 Excel 文件 → 浏览器自动下载</code></pre>
+      </div>
+
+      <h3>一句话总结</h3>
+      <div class="callout callout-tip">
+        <span class="callout-icon"><i class="fas fa-lightbulb"></i></span>
+        <span class="callout-body"><p>模板字符串 <code>`...${}`</code> 省去加号拼接；<code>?</code> 开启查询参数，<code>&amp;</code> 串联多个条件；三元判空防止 <code>null</code> 变成字符串 <code>"null"</code>；<code>window.open</code> 触发浏览器访问后端接口并自动下载文件。</p></span>
+      </div>
+
+      <h3>相关代码位置</h3>
+      <ul>
+        <li><code>vue/src/views/Admin.vue</code> 第 193-196 行：<code>exportData</code> 函数</li>
+        <li><code>vue/src/views/Admin.vue</code> 第 85-93 行：<code>data</code> 的 reactive 定义（含 <code>username</code>、<code>name</code> 等字段）</li>
+        <li><code>SpringBoot/src/main/java/com/example/controller/AdminController.java</code>：后端 <code>/admin/export</code> 接口</li>
+      </ul>
+
+    </div>
+
+    <!-- ============ Tab 7: 批量导出完整数据流 ============ -->
+    <div id="tab-7" class="tab-panel prose dark:prose-invert max-w-none px-5 md:px-10 py-6 md:py-8 hidden">
+
+      <h2 class="text-2xl font-bold tracking-tight">7. 批量导出完整数据流 —— 从勾选复选框到文件下载</h2>
+
+      <h3>问题场景</h3>
+      <p>在 <code>Admin.vue</code> 中，用户勾选几行数据后点击"批量导出"，浏览器就会下载一个只包含勾选数据的 Excel 文件。这个功能看起来简单，但数据从浏览器一路流到数据库再流回来，中间经过了 <strong>前端 JS → HTTP 请求 → Spring 参数绑定 → 字符串处理 → Service 调用 → MyBatis 动态 SQL → MySQL 查询 → Hutool 生成 Excel → 浏览器下载</strong>，九个环节环环相扣。</p>
+      <p>本文把这九个环节全部串起来，让你看清每一步的数据形态变化。</p>
+
+      <h3>逐层拆解</h3>
+
+      <h4>阶段一：前端 —— 勾选复选框，收集 ID</h4>
+
+      <div class="code-block-wrapper"><span class="lang-tag">html</span>
+        <pre><code>&lt;!-- Admin.vue 第 21-23 行 --&gt;
+&lt;el-table :data="data.tableData" @selection-change="handleSelectionChange"&gt;
+  &lt;el-table-column type="selection" width="55" /&gt;</code></pre>
+      </div>
+
+      <p><code>type="selection"</code> 在表格第一列渲染复选框，用户勾选时触发 <code>selection-change</code> 事件，Element Plus 自动把<strong>所有已勾选的行对象</strong>组成数组传出来：</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">javascript</span>
+        <pre><code>// Admin.vue 第 194-197 行
+const handleSelectionChange = (rows) => {
+  data.rows = rows                    // 完整行对象数组 → 给批量删除用
+  data.ids = data.rows.map(v => v.id) // 提取纯 ID 数组： [{id:1,...},{id:3,...}] → [1, 3]
+}</code></pre>
+      </div>
+
+      <p><strong><code>.map(v => v.id)</code> 干了什么？</strong> <code>.map()</code> 是数组方法，它遍历数组的每个元素，对每个元素执行一个函数，返回一个新数组。这里 <code>v => v.id</code> 的意思是"从每个行对象里取出 <code>id</code> 属性值"。</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">text</span>
+        <pre><code class="language-plaintext">输入：[{id:1, username:"zhangsan", ...}, {id:3, username:"wangwu", ...}]
+输出：[1, 3]</code></pre>
+      </div>
+
+      <p><strong>数据形态变化：对象数组 → 纯数字数组</strong></p>
+
+      <h4>阶段二：前端 —— 点击按钮，拼接 URL，发起请求</h4>
+
+      <div class="code-block-wrapper"><span class="lang-tag">javascript</span>
+        <pre><code>// Admin.vue 第 199-205 行
+const exportData = () => {
+  let idsStr = data.ids.join(",")    // [1,3] → "1,3"
+  let url = `http://localhost:9999/admin/export?username=${data.username === null ? '' : data.username}`
+      + `&name=${data.name === null ? '' : data.name}`
+      + `&ids=${idsStr}`
+  window.open(url)
+}</code></pre>
+      </div>
+
+      <p><strong><code>.join(",")</code> 干了什么？</strong> 把数组元素用逗号连成一个字符串。<code>[1, 3].join(",")</code> → <code>"1,3"</code>。</p>
+
+      <p><strong>为什么用 <code>window.open</code> 而不是 axios？</strong> 导出是文件下载，不是 JSON 数据交互。<code>window.open</code> 让浏览器直接处理响应流，触发原生下载行为。如果用 axios，还得手动处理二进制流、创建 Blob、模拟点击下载，多此一举。</p>
+
+      <p><strong>最终的 URL</strong>（假设勾选了 id=1,3，搜索框都为空）：</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">text</span>
+        <pre><code class="language-plaintext">http://localhost:9999/admin/export?username=&name=&ids=1,3</code></pre>
+      </div>
+
+      <p><strong>数据形态变化：纯数字数组 → 逗号分隔的字符串</strong></p>
+
+      <h4>阶段三：后端 —— Spring 自动参数绑定</h4>
+      <p>请求到达后端，Spring 看到 URL 里的三个参数 <code>username</code>、<code>name</code>、<code>ids</code>，自动调用 <code>Admin</code> 对象对应的 setter 方法，把参数值填进去：</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">java</span>
+        <pre><code>// Spring 框架自动做了这件事（不需要你手动写）：
+admin.setUsername("");     // 来自 ?username=
+admin.setName("");         // 来自 ?name=
+admin.setIds("1,3");       // 来自 ?ids=1,3</code></pre>
+      </div>
+
+      <p><strong>为什么 <code>ids</code> 是 String 而不是数组？</strong> URL 参数本质全是纯文本。<code>"1,3"</code> 看起来像两个数字，但在 HTTP 传输层面上就是一串字符。Spring 不会自作主张把它拆成数组——它不知道你用的是逗号还是别的分隔符。所以你得手动拆。</p>
+
+      <p><strong>数据形态：URL 中的参数字符串 → Java 对象的 String 字段</strong></p>
+
+      <h4>阶段四：后端 —— 字符串拆数组</h4>
+
+      <div class="code-block-wrapper"><span class="lang-tag">java</span>
+        <pre><code>// AdminController.java 第 75-78 行
+String ids = admin.getIds();                // ids = "1,3"
+if (StrUtil.isNotBlank(ids)) {              // 安全检查：ids 不为 null 也不为空串
+    String[] idsArr = ids.split(",");        // "1,3" → ["1","3"]
+    admin.setIdsArr(idsArr);                // 塞回 admin 对象
+}</code></pre>
+      </div>
+
+      <p><strong><code>.split(",")</code> 干了什么？</strong> 按逗号把字符串切开，返回字符串数组。<code>"1,3".split(",")</code> → <code>["1", "3"]</code>。</p>
+
+      <p><strong><code>StrUtil.isNotBlank(ids)</code> 为什么要判空？</strong> 如果用户没勾选任何行就点了"批量导出"，<code>ids</code> 的值是 <code>null</code>。直接对 <code>null</code> 调 <code>.split(",")</code> 会抛出 <code>NullPointerException</code>（空指针异常），程序崩溃。先判空再操作，是写 Java 的基本素养。</p>
+
+      <p><strong>数据形态变化：逗号分隔的字符串 → 字符串数组</strong></p>
+
+      <h4>阶段五：后端 —— Service 层透传</h4>
+
+      <div class="code-block-wrapper"><span class="lang-tag">java</span>
+        <pre><code>// AdminService.java 第 47-49 行
+public List&lt;Admin&gt; selectAll(Admin admin) {
+    return adminMapper.selectAll(admin);  // 直接转给 Mapper，不加额外逻辑
+}</code></pre>
+      </div>
+
+      <p>Service 层这里只是把 <code>admin</code> 对象原样传给 Mapper。如果将来需要在导出前做权限校验（比如"只有管理员才能导出"），就可以加在这一层。</p>
+
+      <h4>阶段六：后端 —— MyBatis 动态 SQL（核心）</h4>
+
+      <div class="code-block-wrapper"><span class="lang-tag">xml</span>
+        <pre><code>&lt;!-- AdminMapper.xml 第 7-19 行 --&gt;
+&lt;select id="selectAll" resultType="com.example.entity.Admin"&gt;
+    select * from `admin`
+    &lt;where&gt;
+        &lt;if test="username != null and username != ''"&gt;
+            username like concat('%', #{username}, '%')
+        &lt;/if&gt;
+        &lt;if test="name != null and name != ''"&gt;
+            and name like concat('%', #{name}, '%')
+        &lt;/if&gt;
+        &lt;if test="ids != null and ids != ''"&gt;
+            and id in
+            &lt;foreach collection="idsArr" open="(" close=")" separator="," item="id"&gt;
+                #{id}
+            &lt;/foreach&gt;
+        &lt;/if&gt;
+    &lt;/where&gt;
+    order by id desc
+&lt;/select&gt;</code></pre>
+      </div>
+
+      <p>这段 XML 是<strong>动态 SQL</strong>——根据传入参数的不同，自动生成不同的 SQL 语句。</p>
+
+      <p><strong><code>&lt;where&gt;</code> 标签的智能之处：</strong> 它只在至少有一个 <code>&lt;if&gt;</code> 条件成立时才插入 <code>WHERE</code> 关键字，而且会自动去掉多余的 <code>AND</code>。你不用判断"这是不是第一个条件来决定要不要加 AND"。</p>
+
+      <p><strong>三种场景生成的 SQL 对比：</strong></p>
+
+      <table>
+        <thead><tr><th>场景</th><th>username</th><th>name</th><th>ids</th><th>生成的 SQL</th></tr></thead>
+        <tbody>
+          <tr><td>只搜索不勾选</td><td><code>"张三"</code></td><td><code>""</code></td><td><code>null</code></td><td><code>SELECT * FROM admin WHERE username LIKE '%张三%' ORDER BY id DESC</code></td></tr>
+          <tr><td>只勾选不搜索</td><td><code>""</code></td><td><code>""</code></td><td><code>"1,3"</code></td><td><code>SELECT * FROM admin WHERE id IN (1, 3) ORDER BY id DESC</code></td></tr>
+          <tr><td>又搜索又勾选</td><td><code>"张三"</code></td><td><code>""</code></td><td><code>"1,3"</code></td><td><code>SELECT * FROM admin WHERE username LIKE '%张三%' AND id IN (1, 3) ORDER BY id DESC</code></td></tr>
+          <tr><td>啥也没干直接导</td><td><code>""</code></td><td><code>""</code></td><td><code>null</code></td><td><code>SELECT * FROM admin ORDER BY id DESC</code> → 导出全部</td></tr>
+        </tbody>
+      </table>
+
+      <p><strong>数据形态变化：Java 对象字段 → SQL 查询条件 → 数据库返回 List&lt;Admin&gt;</strong></p>
+
+      <h4>阶段七：后端 —— Hutool 生成 Excel 并返回</h4>
+
+      <div class="code-block-wrapper"><span class="lang-tag">java</span>
+        <pre><code>// AdminController.java 第 82-103 行
+// 1. 拿到查出来的数据
+List&lt;Admin&gt; list = adminService.selectAll(admin);  // 比如查到了 2 条记录
+
+// 2. 创建 Excel 写入工具
+ExcelWriter writer = ExcelUtil.getWriter(true);
+
+// 3. 设置中文表头（把 Java 属性名映射成中文列名）
+writer.addHeaderAlias("username", "账号");
+writer.addHeaderAlias("name", "名称");
+writer.addHeaderAlias("phone", "电话");
+writer.addHeaderAlias("email", "邮箱");
+writer.setOnlyAlias(true);  // 只导出设了别名的字段（排除 id、password 等）
+
+// 4. 把数据写入 Excel（在内存中）
+writer.write(list);
+
+// 5. 设置 HTTP 响应头 → 告诉浏览器"这是文件下载，不是网页"
+response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+String fileName = URLEncoder.encode("管理员信息", StandardCharsets.UTF_8);
+response.setHeader("Content-Disposition", "attachment;filename=" + fileName + ".xlsx");
+
+// 6. 把 Excel 二进制数据写入响应流，发送给浏览器
+ServletOutputStream os = response.getOutputStream();
+writer.flush(os);
+writer.close();
+os.close();</code></pre>
+      </div>
+
+      <p><strong><code>Content-Disposition: attachment</code> 是关键：</strong> HTTP 响应头里如果没有这个字段，浏览器会尝试把响应内容显示在页面上（就像显示一个普通网页）。加上 <code>attachment</code> 后，浏览器就知道"这东西得下载，不要显示"。<code>filename=</code> 后面的值就是下载时默认的文件名。</p>
+
+      <p><strong>数据形态变化：List&lt;Admin&gt; 对象 → Excel 二进制流 → 浏览器下载文件</strong></p>
+
+      <h3>原理说明</h3>
+
+      <h4>全链路数据形态变化总览</h4>
+
+      <div class="code-block-wrapper"><span class="lang-tag">text</span>
+        <pre><code class="language-plaintext">┌─────────────────────────────────────────────────────────────────────────┐
+│  阶段         位置                  数据形态                              │
+├─────────────────────────────────────────────────────────────────────────┤
+│  ① 勾选       前端 Admin.vue        对象数组 [{id:1,name:"张三"},...]      │
+│  ② 提取 ID    前端 Admin.vue        纯数字数组 [1, 3]                      │
+│  ③ 拼 URL     前端 Admin.vue        字符串 "1,3" 嵌入 URL                 │
+│  ④ 参数绑定   Spring 框架           admin.ids = "1,3" (String)           │
+│  ⑤ 拆数组     Controller           admin.idsArr = ["1","3"] (String[])   │
+│  ⑥ 动态 SQL   MyBatis XML          WHERE id IN (1, 3)                   │
+│  ⑦ 查库       MySQL                 两行数据 → 两个 Admin 对象             │
+│  ⑧ 写 Excel   Hutool + Controller  .xlsx 二进制流                        │
+│  ⑨ 下载       浏览器                 用户获得 管理员信息.xlsx              │
+└─────────────────────────────────────────────────────────────────────────┘</code></pre>
+      </div>
+
+      <h4>为什么 selectAll 能同时服务分页查询和导出？</h4>
+      <p>同一个 <code>selectAll</code> 方法，既被分页查询调用，又被导出调用。区别在于传进去的 <code>admin</code> 对象里带了什么字段：</p>
+      <ul>
+        <li><strong>分页查询</strong>：<code>admin</code> 只有 <code>username</code>、<code>name</code> 条件 → SQL 命中对应的 <code>&lt;if&gt;</code> 分支</li>
+        <li><strong>导出（有勾选）</strong>：<code>admin</code> 除了搜索条件，还带了 <code>ids</code> 和 <code>idsArr</code> → SQL 额外命中 <code>IN</code> 分支</li>
+        <li><strong>导出（没勾选）</strong>：<code>admin</code> 只带搜索条件 → SQL 不拼 <code>IN</code>，导出符合条件的全部数据</li>
+      </ul>
+      <p>这是一种<strong>参数驱动的复用</strong>——同一段 SQL 模板，靠传入参数的不同，自动适配多种查询场景。不用为"导出"单独写一个 Mapper 方法，也不用在 Java 代码里手动拼 SQL 字符串。</p>
+
+      <h4>window.open 为什么不需要处理跨域？</h4>
+      <p><code>window.open</code> 直接由浏览器发起 GET 请求并处理响应。浏览器的<strong>同源策略</strong>主要限制的是 JavaScript 读取跨域响应的内容，但并不禁止跨域请求本身。而且导出的 URL <code>localhost:9999</code> 和前端 <code>localhost:5173</code> 虽然端口不同，但通过 Vite 的代理配置或后端 CORS 配置，跨域问题已经被解决了。更重要的是，导出请求的响应是文件下载流，浏览器不需要用 JS 去读取它——直接弹出下载框就行。</p>
+
+      <h3>一句话总结</h3>
+      <div class="callout callout-tip">
+        <span class="callout-icon"><i class="fas fa-lightbulb"></i></span>
+        <span class="callout-body"><p>前端勾选 → <code>map</code> 提取 ID 数组 → <code>join</code> 拼成逗号字符串 → <code>window.open</code> 发 GET 请求 → Spring 自动绑定参数 → <code>split</code> 拆回数组 → MyBatis 动态拼 <code>WHERE id IN (...)</code> → SQL 查库 → Hutool 写 Excel → 响应头 <code>Content-Disposition: attachment</code> 触发浏览器下载。数据经历了 9 个环节、6 次形态变化：<strong>对象数组 → 数字数组 → 字符串 → String 字段 → 字符串数组 → SQL 结果集 → Excel 文件</strong>。</p></span>
+      </div>
+
+      <h3>相关代码位置</h3>
+      <ul>
+        <li>前端复选框与导出：<code>vue/src/views/Admin.vue</code> 第 194-205 行</li>
+        <li>后端导出接口：<code>SpringBoot/src/main/java/com/example/controller/AdminController.java</code> 第 72-103 行</li>
+        <li>Service 层：<code>SpringBoot/src/main/java/com/example/service/AdminService.java</code> 第 47-49 行</li>
+        <li>MyBatis 动态 SQL：<code>SpringBoot/src/main/resources/mapper/AdminMapper.xml</code> 第 7-19 行</li>
+        <li>Admin 实体类（ids/idsArr 字段）：<code>SpringBoot/src/main/java/com/example/entity/Admin.java</code> 第 13-14 行</li>
+      </ul>
+
+    </div>
+
+    <!-- ============ Tab 8: Spring Boot 核心注解全解 ============ -->
+    <div id="tab-8" class="tab-panel prose dark:prose-invert max-w-none px-5 md:px-10 py-6 md:py-8 hidden">
+
+      <h2 class="text-2xl font-bold tracking-tight">8. Spring Boot 核心注解全解 —— 你的项目里的注解都在干什么</h2>
+
+      <h3>问题场景</h3>
+      <p>打开 <code>AdminController.java</code>，第一行就是 <code>@RestController</code>，方法上有 <code>@GetMapping</code>，参数前有 <code>@RequestBody</code>，字段上有 <code>@Resource</code>……这些 <code>@</code> 开头的符号到底在干什么？为什么写个接口要加这么多"咒语"？</p>
+
+      <h3>先理解：注解是什么</h3>
+      <p>注解（Annotation）就是给代码<strong>贴标签</strong>。你贴一个标签，框架（Spring Boot）读到这个标签后，就会自动帮你做对应的事情。</p>
+
+      <p><strong>类比</strong>：快递包裹上的标签——</p>
+      <ul>
+        <li>贴了"易碎品"→ 快递员会轻拿轻放</li>
+        <li>贴了"加急"→ 快递员优先配送</li>
+        <li>没贴标签 → 快递员按普通件处理</li>
+      </ul>
+
+      <p>Java 注解同理：</p>
+      <ul>
+        <li>贴了 <code>@RestController</code> → Spring 就知道"这是个接口类"</li>
+        <li>贴了 <code>@Service</code> → Spring 就知道"这是个业务类，帮我管理"</li>
+        <li>没贴注解 → Spring 对它视而不见，当普通 Java 类处理</li>
+      </ul>
+
+      <p>注解本身<strong>不执行任何代码</strong>，它只是一个标记，真正的逻辑在框架里。框架启动时扫描所有带注解的类，根据不同注解做不同处理。</p>
+
+      <h3>逐层拆解</h3>
+      <p>你的项目里用到的注解按功能可以分为四大类：<strong>Web 路由类 → 参数解析类 → 容器管理类 → 异常处理类</strong>。下面逐一拆解。</p>
+
+      <!-- 第一类：Web 路由注解 -->
+      <h4>第一类：Web 路由注解 —— "哪个 URL 归我管"</h4>
+
+      <h4><code>@RestController</code></h4>
+      <p><strong>作用</strong>：标记一个类是 REST 接口类，所有方法的返回值直接作为 JSON 写入 HTTP 响应体。</p>
+      <p><strong>原理</strong>：<code>@RestController</code> = <code>@Controller</code> + <code>@ResponseBody</code>。<code>@Controller</code> 告诉 Spring "这个类要处理 HTTP 请求"；<code>@ResponseBody</code> 告诉 Spring "返回值直接写给浏览器，不要经过视图模板渲染"。</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">java</span>
+        <pre><code>@RestController                     // ← 标记：这是一个 REST 接口类
+@RequestMapping("/admin")           // ← 所有接口的统一前缀
+public class AdminController {
+    // ...
+}</code></pre>
+      </div>
+
+      <p><strong>类比</strong>：你是一家快餐店的服务员。传统 <code>@Controller</code> 模式下，你把菜端到后厨窗口，还要等厨师摆盘装饰（渲染 HTML 模板）；<code>@RestController</code> 模式下，你直接把菜端给客人（返回 JSON），不用等摆盘。</p>
+
+      <h4><code>@RequestMapping("/admin")</code></h4>
+      <p><strong>作用</strong>：给当前类下所有接口方法加一个统一的 URL 前缀。</p>
+      <p><strong>原理</strong>：Spring 内部把类上的 <code>@RequestMapping</code> 值和方法上的 <code>@XxxMapping</code> 值拼接起来。比如类上是 <code>"/admin"</code>，方法上是 <code>"/selectAll"</code>，最终访问路径就是 <code>/admin/selectAll</code>。</p>
+      <p><strong>类比</strong>：公司总机号码（类上的前缀） + 分机号（方法上的具体路径）。客户先拨总机，再拨分机，才能找到具体的人。</p>
+
+      <h4><code>@GetMapping</code> / <code>@PostMapping</code> / <code>@PutMapping</code> / <code>@DeleteMapping</code></h4>
+      <p><strong>作用</strong>：把 HTTP 请求映射到具体的 Java 方法。四种注解对应四种 HTTP 请求方法：</p>
+
+      <table>
+        <thead><tr><th>注解</th><th>HTTP 方法</th><th>语义</th><th>你项目中的典型用法</th></tr></thead>
+        <tbody>
+          <tr><td><code>@GetMapping</code></td><td>GET</td><td><strong>查</strong>询数据</td><td><code>selectAll()</code>, <code>selectPage()</code>, <code>export()</code></td></tr>
+          <tr><td><code>@PostMapping</code></td><td>POST</td><td><strong>增</strong>加数据</td><td><code>add(@RequestBody Admin)</code>, <code>import()</code></td></tr>
+          <tr><td><code>@PutMapping</code></td><td>PUT</td><td><strong>改</strong>数据</td><td><code>update(@RequestBody Admin)</code></td></tr>
+          <tr><td><code>@DeleteMapping</code></td><td>DELETE</td><td><strong>删</strong>除数据</td><td><code>delete(@PathVariable Integer)</code>, <code>deleteBatch()</code></td></tr>
+        </tbody>
+      </table>
+
+      <p><strong>为什么这么设计？</strong> 这是 RESTful 风格的核心思想——<strong>用 HTTP 方法本身表达操作意图</strong>，而不是在 URL 里写动词。同一路径 <code>/admin</code>，GET=查、POST=增、PUT=改、DELETE=删，URL 干净，语义清晰。</p>
+      <p><strong>类比</strong>：同一个收货地址（<code>/admin</code>），快递员做的动作不同——放快递（POST）、取快递（GET）、换包裹（PUT）、清空货架（DELETE）。</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">java</span>
+        <pre><code>@GetMapping("/selectAll")          // GET  /admin/selectAll  → 查询所有
+public Result selectAll(Admin admin) { ... }
+
+@PostMapping("/add")               // POST /admin/add        → 新增一条
+public Result add(@RequestBody Admin admin) { ... }
+
+@PutMapping("/update")             // PUT  /admin/update     → 更新一条
+public Result update(@RequestBody Admin admin) { ... }
+
+@DeleteMapping("/delete/{id}")     // DELETE /admin/delete/5 → 删除 id=5 的记录
+public Result delete(@PathVariable Integer id) { ... }</code></pre>
+      </div>
+
+      <p><strong>注意</strong>：这四种注解本质上是 <code>@RequestMapping(method = HttpMethod.XXX)</code> 的简写形式，写起来更短更直观。</p>
+
+      <!-- 第二类：参数解析注解 -->
+      <h4>第二类：参数解析注解 —— "请求里的数据怎么取出来"</h4>
+
+      <h4><code>@RequestBody</code></h4>
+      <p><strong>作用</strong>：把 HTTP 请求体里的 JSON 字符串自动转换成 Java 对象。</p>
+      <p><strong>原理</strong>：Spring 在背后用 Jackson 库做 JSON 反序列化——把 JSON 里的 key 和 Java 对象的字段名一一匹配，然后调对应的 setter 方法赋值。整个过程你不需要手动做任何解析。</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">text</span>
+        <pre><code class="language-plaintext">前端发来的 JSON：                       Java 方法参数：
+{                                       Admin admin = new Admin();
+  "username": "zhangsan",               admin.setUsername("zhangsan");  ← Spring 自动调用
+  "password": "123456",                 admin.setPassword("123456");    ← Spring 自动调用
+  "name": "张三",                       admin.setName("张三");           ← Spring 自动调用
+  "phone": "13800138000",               admin.setPhone("13800138000");  ← Spring 自动调用
+  "email": "test@test.com"              admin.setEmail("test@test.com");← Spring 自动调用
+}                                       }</code></pre>
+      </div>
+
+      <p><strong>类比</strong>：你去餐厅点餐，填了一张点餐单（JSON），服务员把点餐单上的信息自动录入系统生成一个"订单对象"——你不需要口头重复每一道菜的信息。</p>
+
+      <h4><code>@RequestParam</code></h4>
+      <p><strong>作用</strong>：从 URL <code>?</code> 后面的查询参数中取值，并支持设置默认值。</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">text</span>
+        <pre><code class="language-plaintext">URL 结构：
+/admin/selectPage?pageNum=1&amp;pageSize=10
+────────────────  ─────────────────────
+    路径部分            查询参数部分
+
+? 表示"查询参数从这里开始"    &amp; 连接多个参数    key=value 是一组键值对</code></pre>
+      </div>
+
+      <div class="code-block-wrapper"><span class="lang-tag">java</span>
+        <pre><code>@GetMapping("/selectPage")
+public Result selectPage(@RequestParam(defaultValue = "1") Integer pageNum,
+                         @RequestParam(defaultValue = "10") Integer pageSize) {
+    // 前端访问 /admin/selectPage?pageNum=2&pageSize=20
+    // pageNum = 2, pageSize = 20
+    // 如果前端不传参数 → pageNum = 1, pageSize = 10（使用默认值）
+}</code></pre>
+      </div>
+
+      <p><strong><code>defaultValue</code> 的好处</strong>：如果前端没传这个参数，不会报错，也不会是 <code>null</code>，而是用你设定的默认值。这就是一种<strong>防御性编程</strong>。</p>
+
+      <h4><code>@PathVariable</code></h4>
+      <p><strong>作用</strong>：从 URL 路径中提取变量值。</p>
+      <p><strong>和 <code>@RequestParam</code> 的区别——参数在 URL 里的位置不同</strong>：</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">text</span>
+        <pre><code class="language-plaintext">@PathVariable：参数嵌在路径里
+  /admin/delete/5        → 5 是路径的一部分，代表要删除的 id
+
+@RequestParam：参数在 ? 后面
+  /admin/selectPage?pageNum=1&amp;pageSize=10   → 参数在查询字符串里</code></pre>
+      </div>
+
+      <div class="code-block-wrapper"><span class="lang-tag">java</span>
+        <pre><code>@DeleteMapping("/delete/{id}")          // {id} 是占位符
+public Result delete(@PathVariable Integer id) {
+    // 请求 /admin/delete/5 → id = 5
+    adminService.deleteById(id);
+    return Result.success();
+}</code></pre>
+      </div>
+
+      <p><strong>选择原则</strong>：</p>
+      <ul>
+        <li>资源标识（如 id）→ 用 <code>@PathVariable</code>，更 RESTful</li>
+        <li>筛选条件（如页码、搜索关键词）→ 用 <code>@RequestParam</code></li>
+      </ul>
+
+      <!-- 第三类：容器管理注解 -->
+      <h4>第三类：容器管理注解 —— "Spring 帮我管对象"</h4>
+      <p>要理解这组注解，得先理解一个核心概念：<strong>IoC（控制反转）容器</strong>。</p>
+
+      <h4>前置知识：什么是 IoC 容器？</h4>
+      <p>传统编程中，你需要什么对象就自己 <code>new</code>：</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">java</span>
+        <pre><code>public class AdminController {
+    private AdminService adminService = new AdminService(); // 自己 new
+}</code></pre>
+      </div>
+
+      <p>这种写法有问题：</p>
+      <ul>
+        <li>Controller 和 Service <strong>紧耦合</strong>，换一个 Service 实现就得改 Controller 代码</li>
+        <li>每个 Controller 都 <code>new</code> 一个 Service，无法复用同一个实例</li>
+        <li>Service 内部还可能依赖 Mapper，你得一层层 <code>new</code> 下去</li>
+      </ul>
+
+      <p><strong>IoC 容器的思路</strong>：你不再自己 <code>new</code> 对象，而是告诉容器"我需要一个 AdminService"。容器在启动时帮你创建好所有对象，用到的时候自动注入给你。这就是<strong>控制反转</strong>——你把"创建对象"的控制权交给了容器。</p>
+      <p><strong>类比</strong>：传统方式是你在家做饭（自己 new），IoC 是去食堂打饭（告诉阿姨你要什么，她给你盛好）。你不用关心菜是怎么做的、锅在哪、火候多大——你只负责"要"。</p>
+
+      <h4><code>@SpringBootApplication</code></h4>
+      <p><strong>作用</strong>：Spring Boot 项目的<strong>总开关</strong>，贴在启动类的 <code>main</code> 方法所在类上。</p>
+      <p><strong>原理</strong>：这个注解是三个注解的合体：</p>
+      <ul>
+        <li><code>@Configuration</code>：允许用 Java 类做配置（替代 XML）</li>
+        <li><code>@EnableAutoConfiguration</code>：根据引入的 jar 包<strong>自动配置</strong>项目（比如引入了 MyBatis 的 jar，就自动配好数据源、连接池等）</li>
+        <li><code>@ComponentScan</code>：自动扫描当前包及子包下所有带 <code>@Service</code>、<code>@Controller</code> 等注解的类，把它们纳入容器管理</li>
+      </ul>
+
+      <div class="code-block-wrapper"><span class="lang-tag">java</span>
+        <pre><code>@SpringBootApplication              // ← 一键启动 Spring Boot
+@MapperScan("com.example.mapper")   // ← 同时告诉 MyBatis 去哪找 Mapper
+public class Application {
+    public static void main(String[] args) {
+        SpringApplication.run(Application.class, args);
+    }
+}</code></pre>
+      </div>
+
+      <p><strong>类比</strong>：<code>@SpringBootApplication</code> 就像电脑的开机键——按一下，BIOS 自动检测所有硬件（<code>@ComponentScan</code>），加载所有驱动（<code>@EnableAutoConfiguration</code>），系统就绪。</p>
+
+      <h4><code>@Service</code></h4>
+      <p><strong>作用</strong>：告诉 Spring "这是一个业务逻辑类，请把它纳入容器管理"。</p>
+      <p><strong>原理</strong>：<code>@ComponentScan</code> 扫描到 <code>@Service</code> 后，Spring 会创建这个类的一个实例（单例），存到容器里。当其他类需要注入它时，容器就把这个实例给出去。</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">java</span>
+        <pre><code>@Service                             // ← 注册到 Spring 容器
+public class AdminService {
+    @Resource
+    private AdminMapper adminMapper; // ← 同时从容器里拿 Mapper
+
+    public void add(Admin admin) {
+        adminMapper.insert(admin);
+    }
+}</code></pre>
+      </div>
+
+      <h4><code>@Configuration</code> + <code>@Bean</code></h4>
+      <p><strong>作用</strong>：用 Java 代码来做配置（替代传统的 XML 配置文件）。<code>@Configuration</code> 标记配置类，<code>@Bean</code> 标记方法——方法的返回值会被纳入 Spring 容器管理。</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">java</span>
+        <pre><code>@Configuration                      // ← 这是一个配置类
+public class CorsConfig {
+
+    @Bean                           // ← 这个方法返回的对象交给 Spring 管理
+    public CorsFilter corsFilter() {
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        CorsConfiguration config = new CorsConfiguration();
+        config.addAllowedOrigin("*");      // 允许所有来源跨域
+        config.addAllowedMethod("*");      // 允许所有 HTTP 方法
+        config.addAllowedHeader("*");      // 允许所有请求头
+        source.registerCorsConfiguration("/**", config);
+        return new CorsFilter(source);     // 返回的对象由 Spring 管理生命周期
+    }
+}</code></pre>
+      </div>
+
+      <p><strong>为什么要用 <code>@Bean</code>？</strong><code>CorsFilter</code> 是第三方库的类，你不能直接修改它的源码加 <code>@Component</code>。<code>@Bean</code> 让你在配置类里手动 new 出来，然后交给 Spring 管理。</p>
+
+      <h4><code>@Resource</code> — 依赖注入</h4>
+      <p><strong>作用</strong>：告诉 Spring "我需要这个 Bean，帮我注入"。</p>
+      <p><strong>原理</strong>：Spring 在创建 Controller 时，发现它的字段上标了 <code>@Resource</code>，就去容器里找对应类型的 Bean，找到后自动赋值给这个字段。整个过程不需要你 <code>new</code>。</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">java</span>
+        <pre><code>@RestController
+public class AdminController {
+    @Resource                       // ← "Spring，给我一个 AdminService"
+    private AdminService adminService;  // ← Spring 自动赋值，不需要 new
+}</code></pre>
+      </div>
+
+      <p><strong><code>@Resource</code> vs <code>@Autowired</code></strong>：你的项目选择了 <code>@Resource</code>（JDK 标准注解），而不是 <code>@Autowired</code>（Spring 专有注解）。区别在匹配逻辑：</p>
+      <ul>
+        <li><code>@Autowired</code>：先按<strong>类型</strong>匹配（byType）</li>
+        <li><code>@Resource</code>：先按<strong>名称</strong>匹配（byName），找不到再按类型</li>
+      </ul>
+      <p>如果没有重名冲突，两者效果一样。<code>@Resource</code> 的好处是它是 Java 官方标准（JSR-250），不依赖 Spring。</p>
+
+      <p><strong>完整注入链</strong>（你的项目中的依赖关系）：</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">text</span>
+        <pre><code class="language-plaintext">@RestController AdminController
+    │  @Resource
+    ▼
+@Service AdminService
+    │  @Resource
+    ▼
+AdminMapper (接口，由 @MapperScan 扫描注册)
+    │
+    ▼
+AdminMapper.xml → MySQL 数据库</code></pre>
+      </div>
+
+      <p>每一层都只依赖下一层的接口，不依赖具体实现。要换实现只要改注解，不用改业务代码。</p>
+
+      <h4><code>@MapperScan</code></h4>
+      <p><strong>作用</strong>：告诉 MyBatis "去这个包下面找所有 Mapper 接口，自动生成实现类并注册到 Spring 容器"。</p>
+      <p><strong>原理</strong>：MyBatis 启动时扫描指定包路径，找到所有 Mapper 接口，用<strong>动态代理</strong>技术为每个接口生成一个实现类。这个实现类会把接口方法调用转换为 JDBC 操作——你调 <code>adminMapper.selectAll()</code>，代理类内部就是打开连接、执行 SQL、映射结果。</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">java</span>
+        <pre><code>@SpringBootApplication
+@MapperScan("com.example.mapper")   // ← 一键扫描所有 Mapper 接口
+public class Application { ... }</code></pre>
+      </div>
+
+      <h4><code>@Select</code> / <code>@Delete</code> — MyBatis 注解式 SQL</h4>
+      <p><strong>作用</strong>：直接在 Mapper 接口方法上写 SQL 语句，MyBatis 自动执行并把结果映射为 Java 对象。</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">java</span>
+        <pre><code>@Select("SELECT * FROM admin WHERE username = #{username}")
+Admin selectByUsername(String username);   // #{username} → 用方法参数填充
+
+@Delete("DELETE FROM admin WHERE id = #{id}")
+int deleteById(Integer id);</code></pre>
+      </div>
+
+      <p><strong><code>#{}</code> 的含义</strong>：参数占位符，类似于 JDBC 里的 <code>?</code>。MyBatis 会用 <code>PreparedStatement</code> 做预编译，<strong>安全的参数填充，防止 SQL 注入</strong>。</p>
+      <p><strong>注意</strong>：你的项目是"混合模式"——简单的增删改用注解式 SQL，复杂的查询（多条件动态 SQL）用 XML 方式写在 <code>AdminMapper.xml</code> 中。</p>
+
+      <!-- 第四类：异常处理注解 -->
+      <h4>第四类：异常处理注解 —— "出了事别慌，我有预案"</h4>
+
+      <h4><code>@ControllerAdvice</code></h4>
+      <p><strong>作用</strong>：全局控制器增强——拦截指定包下所有 Controller 抛出的异常，集中处理。</p>
+      <p><strong>原理</strong>：Spring AOP（面向切面编程）在运行时给所有 Controller 方法套了一层 try-catch。Controller 方法执行时如果抛出异常，AOP 截获异常，转交给 <code>@ControllerAdvice</code> 标注的类中对应的 <code>@ExceptionHandler</code> 方法。</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">java</span>
+        <pre><code>@ControllerAdvice("com.example.controller")  // 只拦截 controller 包
+public class GlobalExceptionHandler {
+    // ...
+}</code></pre>
+      </div>
+
+      <p><strong>类比</strong>：商场总服务台。每个专柜（Controller）不需要自己设投诉点，所有投诉统一走总服务台。<code>@ControllerAdvice</code> 指定的包路径就是"管辖范围"。</p>
+
+      <h4><code>@ExceptionHandler</code></h4>
+      <p><strong>作用</strong>：声明一个方法专门处理某种类型的异常。</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">java</span>
+        <pre><code>@ControllerAdvice("com.example.controller")
+public class GlobalExceptionHandler {
+
+    @ExceptionHandler(CustomerException.class)   // 专门处理自定义业务异常
+    @ResponseBody                                 // 返回 JSON 格式
+    public Result error(CustomerException e) {
+        return Result.error(e.getMessage());      // 把异常信息包装成统一格式返回
+    }
+
+    @ExceptionHandler(Exception.class)           // 兜底——处理所有其他异常
+    @ResponseBody
+    public Result error(Exception e) {
+        return Result.error("系统异常");           // 不暴露内部错误细节给前端
+    }
+}</code></pre>
+      </div>
+
+      <p><strong>两个 <code>@ExceptionHandler</code> 的匹配顺序</strong>：Spring 按<strong>异常类型的匹配精度</strong>选择处理方法。<code>CustomerException</code> 更具体，优先匹配；匹配不上才落到泛化的 <code>Exception</code> 兜底。类似渔网——细网先捞特定品种，大网捞剩下的。</p>
+      <p><strong>为什么要兜底？</strong> 如果你的代码有空指针异常、数据库连接失败等未预料到的错误，<code>Exception</code> 兜底处理器会返回一个友好的"系统异常"提示，而不是把堆栈信息直接暴露给前端（既不安全也不友好）。</p>
+
+      <h3>原理说明</h3>
+
+      <h4>一张图串起所有注解的协作流程</h4>
+
+      <p><strong>启动时</strong>：</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">text</span>
+        <pre><code class="language-plaintext">启动：Application.java
+    │
+    @SpringBootApplication          ← 总开关，开始扫描
+    @MapperScan("...")              ← MyBatis 也在这个阶段扫描 Mapper
+    │
+    ▼
+Spring 容器启动，扫描 com.example 包下的所有类
+    │
+    ├── 发现 @RestController       → 注册为请求处理器
+    │       │
+    │       ├── @RequestMapping     → 记录 URL 映射规则
+    │       ├── @GetMapping         → 记录 GET 映射
+    │       ├── @PostMapping        → 记录 POST 映射
+    │       ├── @PutMapping         → 记录 PUT 映射
+    │       ├── @DeleteMapping      → 记录 DELETE 映射
+    │       └── @Resource           → 容器注入依赖
+    │
+    ├── 发现 @Service               → 注册为业务 Bean
+    │       └── @Resource           → 容器注入依赖
+    │
+    ├── 发现 @Configuration         → 注册为配置类
+    │       └── @Bean               → 方法返回值纳入容器
+    │
+    └── 发现 @ControllerAdvice      → 注册为全局异常拦截器
+            └── @ExceptionHandler   → 记录异常→处理方法的映射</code></pre>
+      </div>
+
+      <p><strong>运行时</strong>：</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">text</span>
+        <pre><code class="language-plaintext">HTTP 请求: GET /admin/selectPage?pageNum=1&amp;pageSize=10
+    │
+    ▼
+Spring 分发器（DispatcherServlet）
+    │  根据 @RequestMapping + @GetMapping 找到方法
+    ▼
+AdminController.selectPage()
+    │  @RequestParam 自动取 pageNum=1, pageSize=10
+    │  @Resource 注入的 adminService 已就绪
+    ▼
+AdminService.selectPage()
+    │  @Resource 注入的 adminMapper 已就绪
+    ▼
+AdminMapper.selectAll()
+    │  MyBatis 代理类执行 SQL
+    ▼
+数据库返回结果 → 层层返回 → 包装成 Result 对象 → JSON 响应
+    │
+    │（如果过程中抛异常）
+    ▼
+@ControllerAdvice GlobalExceptionHandler
+    │  @ExceptionHandler 捕获 → 返回 Result.error()
+    ▼
+前端收到统一格式的 JSON 响应</code></pre>
+      </div>
+
+      <h4>对比：不写注解 vs 写注解</h4>
+      <p>如果不写注解，你需要手写所有底层逻辑：</p>
+
+      <div class="code-block-wrapper"><span class="lang-tag">java</span>
+        <pre><code>// 没有 @RestController + @GetMapping，你需要手动：
+// 1. 解析 HTTP 请求的 URL，判断要调哪个方法
+// 2. 解析请求头，判断请求方法（GET/POST/PUT/DELETE）
+// 3. 解析请求体里的 JSON，手动做反序列化
+// 4. 解析 URL 查询参数，手动做类型转换
+// 5. 手动创建 Service 和 Mapper 实例
+// 6. 手动管理数据库连接和事务
+// 7. 手动序列化成 JSON 写入响应流
+// 8. 手动 try-catch 每种异常</code></pre>
+      </div>
+
+      <p>有了注解，Spring Boot 帮你做完了上面所有事情——你只需要关注业务逻辑本身。</p>
+
+      <h3>一句话总结</h3>
+      <div class="callout callout-tip">
+        <span class="callout-icon"><i class="fas fa-lightbulb"></i></span>
+        <span class="callout-body"><p>注解就是给代码贴标签，框架根据标签自动做事。<code>@RestController</code> + <code>@XxxMapping</code> 管路由，<code>@RequestBody</code> / <code>@RequestParam</code> / <code>@PathVariable</code> 管参数解析，<code>@Service</code> / <code>@Resource</code> / <code>@Configuration</code> + <code>@Bean</code> 管对象创建和依赖注入（IoC），<code>@ControllerAdvice</code> + <code>@ExceptionHandler</code> 管异常统一处理。四大类注解串起来，构成了 Spring Boot 的"自动挡"驾驶体验。</p></span>
+      </div>
+
+      <h3>记忆口诀</h3>
+      <div class="callout callout-tip">
+        <span class="callout-icon"><i class="fas fa-lightbulb"></i></span>
+        <span class="callout-body"><p><strong>"启动扫包做入口，控制路由接请求，注入解耦管对象，异常统一往外丢"</strong></p>
+        <ul>
+          <li>启动扫包：<code>@SpringBootApplication</code> + <code>@MapperScan</code></li>
+          <li>控制路由：<code>@RestController</code> + <code>@RequestMapping</code> + <code>@XxxMapping</code></li>
+          <li>接请求参数：<code>@RequestBody</code> / <code>@RequestParam</code> / <code>@PathVariable</code></li>
+          <li>注入解耦管对象：<code>@Resource</code> / <code>@Service</code> / <code>@Configuration</code> + <code>@Bean</code></li>
+          <li>异常统一处理：<code>@ControllerAdvice</code> + <code>@ExceptionHandler</code></li>
+        </ul></span>
+      </div>
+
+      <h3>相关代码位置</h3>
+      <ul>
+        <li>启动类与扫描：<code>SpringBoot/src/main/java/com/example/Application.java</code> 第 6-9 行</li>
+        <li>Controller 路由与参数：<code>SpringBoot/src/main/java/com/example/controller/AdminController.java</code> 第 14-64 行</li>
+        <li>Service 层：<code>SpringBoot/src/main/java/com/example/service/AdminService.java</code> 第 7-9 行</li>
+        <li>配置类：<code>SpringBoot/src/main/java/com/example/config/CorsConfig.java</code> 第 6-14 行</li>
+        <li>异常处理：<code>SpringBoot/src/main/java/com/example/exception/GlobalExceptionHandler.java</code> 第 9-23 行</li>
+        <li>Mapper 注解式 SQL：<code>SpringBoot/src/main/java/com/example/mapper/AdminMapper.java</code> 第 10-16 行</li>
+        <li>Mapper XML：<code>SpringBoot/src/main/resources/mapper/AdminMapper.xml</code></li>
+        <li>统一返回格式：<code>SpringBoot/src/main/java/com/example/common/Result.java</code></li>
+      </ul>
+
+    </div>
+
+    <!-- 底部留白 -->
+    <div class="h-16"></div>
+
+  </main>
+</div>
+
+<!-- ==================== 返回顶部 ==================== -->
+<button class="back-to-top" id="backToTop" title="返回顶部" aria-label="返回顶部">
+  <i class="fas fa-arrow-up text-sm"></i>
+</button>
+
+<!-- ==================== JavaScript ==================== -->
+<script>
+(function() {
+  'use strict';
+
+  /* ========== 深色模式 ========== */
+  const html = document.documentElement;
+  const darkToggle = document.getElementById('darkToggle');
+  const darkIcon = document.getElementById('darkIcon');
+  const darkLabel = document.getElementById('darkLabel');
+  const hljsLight = document.getElementById('hljs-light-theme');
+  const hljsDark = document.getElementById('hljs-dark-theme');
+
+  function setDarkMode(on) {
+    if (on) {
+      html.classList.add('dark');
+      darkIcon.className = 'fas fa-sun text-sm';
+      darkLabel.textContent = '亮色模式';
+      if (hljsLight) hljsLight.disabled = true;
+      if (hljsDark) hljsDark.disabled = false;
+    } else {
+      html.classList.remove('dark');
+      darkIcon.className = 'far fa-moon text-sm';
+      darkLabel.textContent = '深色模式';
+      if (hljsLight) hljsLight.disabled = false;
+      if (hljsDark) hljsDark.disabled = true;
+    }
+  }
+
+  // 初始化：优先 localStorage，其次系统偏好
+  const saved = localStorage.getItem('theme');
+  if (saved === 'dark') {
+    setDarkMode(true);
+  } else if (saved === 'light') {
+    setDarkMode(false);
+  } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    setDarkMode(true);
+  }
+
+  darkToggle.addEventListener('click', function() {
+    const next = !html.classList.contains('dark');
+    setDarkMode(next);
+    localStorage.setItem('theme', next ? 'dark' : 'light');
+  });
+
+  /* ========== 标签页切换 ========== */
+  function switchTab(targetId) {
+    // 隐藏所有面板
+    document.querySelectorAll('.tab-panel').forEach(function(p) {
+      p.classList.add('hidden');
+    });
+    // 显示目标面板（移除 hidden 触发动画）
+    var target = document.getElementById(targetId);
+    if (target) {
+      target.classList.remove('hidden');
+      // 重新触发动画
+      target.style.animation = 'none';
+      target.offsetHeight;
+      target.style.animation = '';
+    }
+
+    // 更新桌面端侧边栏状态
+    document.querySelectorAll('#desktopNav .nav-item').forEach(function(btn) {
+      var isActive = btn.getAttribute('data-target') === targetId;
+      if (isActive) {
+        btn.className = 'nav-item w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium ' +
+          'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300 ' +
+          'transition-all';
+        btn.querySelector('span > span').className =
+          'flex-shrink-0 w-6 h-6 rounded-md bg-indigo-100 dark:bg-indigo-500/20 ' +
+          'flex items-center justify-center text-xs font-bold text-indigo-600 dark:text-indigo-300';
+      } else {
+        btn.className = 'nav-item w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium ' +
+          'text-gray-600 dark:text-gray-400 transition-all hover:bg-gray-50 dark:hover:bg-gray-800/50';
+        btn.querySelector('span > span').className =
+          'flex-shrink-0 w-6 h-6 rounded-md bg-gray-100 dark:bg-gray-800 ' +
+          'flex items-center justify-center text-xs font-bold text-gray-500 dark:text-gray-400';
+      }
+    });
+
+    // 更新移动端标签栏状态
+    document.querySelectorAll('.mobile-tab').forEach(function(btn) {
+      var isActive = btn.getAttribute('data-target') === targetId;
+      if (isActive) {
+        btn.className = 'mobile-tab px-4 py-1.5 rounded-md text-sm font-medium whitespace-nowrap ' +
+          'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300';
+      } else {
+        btn.className = 'mobile-tab px-4 py-1.5 rounded-md text-sm font-medium whitespace-nowrap ' +
+          'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800';
+      }
+    });
+
+    // 滚动到主内容顶部
+    document.querySelector('.main-area').scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // 桌面端侧边栏点击
+  document.querySelectorAll('#desktopNav .nav-item').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      switchTab(this.getAttribute('data-target'));
+    });
+  });
+
+  // 移动端标签栏点击
+  document.querySelectorAll('.mobile-tab').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      switchTab(this.getAttribute('data-target'));
+    });
+  });
+
+  /* ========== 代码块复制按钮 ========== */
+  document.querySelectorAll('.code-block-wrapper pre').forEach(function(pre) {
+    var wrapper = pre.parentElement;
+
+    // 检查是否已有按钮
+    if (wrapper.querySelector('.copy-btn')) return;
+
+    var btn = document.createElement('button');
+    btn.className = 'copy-btn';
+    btn.innerHTML = '<i class="far fa-copy"></i>';
+    btn.title = '复制代码';
+    wrapper.appendChild(btn);
+
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      var code = pre.querySelector('code');
+      var text = code ? code.textContent : pre.textContent;
+
+      navigator.clipboard.writeText(text).then(function() {
+        btn.classList.add('copied');
+        btn.innerHTML = '<i class="fas fa-check"></i> <span>已复制!</span>';
+        setTimeout(function() {
+          btn.classList.remove('copied');
+          btn.innerHTML = '<i class="far fa-copy"></i>';
+        }, 2000);
+      }).catch(function() {
+        // 降级方案
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch(e) {}
+        document.body.removeChild(ta);
+        btn.classList.add('copied');
+        btn.innerHTML = '<i class="fas fa-check"></i> <span>已复制!</span>';
+        setTimeout(function() {
+          btn.classList.remove('copied');
+          btn.innerHTML = '<i class="far fa-copy"></i>';
+        }, 2000);
+      });
+    });
+  });
+
+  /* ========== 返回顶部 ========== */
+  var backBtn = document.getElementById('backToTop');
+  var mainArea = document.querySelector('.main-area');
+
+  mainArea.addEventListener('scroll', function() {
+    if (mainArea.scrollTop > 300) {
+      backBtn.classList.add('visible');
+    } else {
+      backBtn.classList.remove('visible');
+    }
+  });
+
+  backBtn.addEventListener('click', function() {
+    mainArea.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ========== 键盘快捷键 ========== */
+  document.addEventListener('keydown', function(e) {
+    // Ctrl+Shift+D 切换深色模式
+    if (e.ctrlKey && e.shiftKey && e.key === 'D') {
+      e.preventDefault();
+      darkToggle.click();
+    }
+  });
+
+  /* ========== highlight.js 语法高亮初始化 ========== */
+  hljs.highlightAll();
+
+})();
+</script>
+
+</body>
+</html>
